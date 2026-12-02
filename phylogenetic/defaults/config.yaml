@@ -116,8 +116,10 @@ mask:
   bdbv/drc-uganda-2026:
      beginning: *bdbv-mask-beginning
      end: *bdbv-mask-end
-     sites: 
+     sites:
        - 5246 # very homoplasic, and 1/4 sites are Ns
+       - 7423
+       - 7476
 
 # per-build `augur tree` args. For CMAPLE instead of IQ-TREE:
 #   --override-default-args --tree-builder-args="--pathogen-force --redo"
