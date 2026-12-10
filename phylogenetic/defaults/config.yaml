@@ -19,6 +19,7 @@ inputs:
 builds:
    - bdbv/all-outbreaks
    - bdbv/drc-uganda-2026
+   - bdbv/all-outbreaks-grafted
    - sudv/all-outbreaks
    - ebov/all-outbreaks
    - ebov/west-africa-2014
@@ -88,6 +89,36 @@ subsample:
         exclude:
           - defaults/exclude_bdbv.txt
           - defaults/exclude_patents.txt
+  # The grafted build's tips are the union of a historical backbone (the
+  # bdbv/all-outbreaks criteria with the 2026 outbreak taken out) and the 2026
+  # outbreak itself (the bdbv/drc-uganda-2026 criteria plus a coverage floor).
+  # The coverage floor keeps genomes with roughly 18000 unambiguous bases of
+  # the 18940 nt genome, which is what the outbreak topology needs to resolve.
+  bdbv/all-outbreaks-grafted:
+    samples:
+      backbone:
+        min_length: 5000
+        exclude_where:
+          - nextclade_qc=bad
+          - nextclade_qc=mediocre
+          - outbreak=Bdbv-2026
+        include: defaults/include_bdbv_all-outbreaks.txt
+        exclude:
+          - defaults/exclude_bdbv.txt
+          - defaults/exclude_patents.txt
+        group_by: ['year', 'month']
+        sequences_per_group: 25
+      outbreak:
+        min_length: 5000
+        exclude_where:
+          - outbreak!=Bdbv-2026
+          - nextclade_qc=bad
+        include: defaults/include_bdbv_drc-uganda-2026.txt
+        exclude:
+          - defaults/exclude_bdbv.txt
+          - defaults/exclude_patents.txt
+        query: 'genome_coverage >= 0.95'
+        query_columns: ['genome_coverage:float']
   sudv/all-outbreaks:
     samples:
       everything:
@@ -115,6 +146,17 @@ mask:
      beginning: *bdbv-mask-beginning
      end: *bdbv-mask-end
      sites: *bdbv-mask-sites
+  bdbv/all-outbreaks-grafted:
+     beginning: *bdbv-mask-beginning
+     end: *bdbv-mask-end
+     sites: *bdbv-mask-sites
+
+# Builds whose `tree_raw.nwk` is spliced together from two other builds' trees
+# rather than inferred by `augur tree` (see rule graft).
+graft:
+  bdbv/all-outbreaks-grafted:
+    backbone: bdbv/all-outbreaks
+    outbreak: bdbv/drc-uganda-2026
 
 # per-build `augur tree` args. For CMAPLE instead of IQ-TREE:
 #   --override-default-args --tree-builder-args="--pathogen-force --redo"
@@ -141,6 +183,9 @@ refine:
     --coalescent skyline
     --date-confidence
   bdbv/all-outbreaks: >-
+    --root mid_point
+    --keep-polytomies
+  bdbv/all-outbreaks-grafted: >-
     --root mid_point
     --keep-polytomies
   sudv/all-outbreaks: >-
@@ -183,21 +228,23 @@ ancestral:
   sudv/all-outbreaks:
     genes: NP VP35 VP40 GP sGP ssGP VP30 VP24 L
     annotation: ../shared/sudan/reference.gb
-  bdbv/all-outbreaks:
+  bdbv/all-outbreaks: &bdbv_ancestral
     # no 'genes' key as we will reconstruct AA seqs via `augur translate`
     extra_args: "--keep-ambiguous"
   bdbv/drc-uganda-2026:
-    # no 'genes' key as we will reconstruct AA seqs via `augur translate`
-    extra_args: "--keep-ambiguous"
+    <<: *bdbv_ancestral
+  bdbv/all-outbreaks-grafted:
+    <<: *bdbv_ancestral
 
 translate:
   # All other builds have translations via `augur ancestral` (above)
-  bdbv/all-outbreaks:
+  bdbv/all-outbreaks: &bdbv_translate
     reference: ../shared/bdbv/reference.gb
     genes: NP VP35 VP40 GP GP_003 VP30 VP24 L
   bdbv/drc-uganda-2026:
-    reference: ../shared/bdbv/reference.gb
-    genes: NP VP35 VP40 GP GP_003 VP30 VP24 L
+    <<: *bdbv_translate
+  bdbv/all-outbreaks-grafted:
+    <<: *bdbv_translate
 
 
 # Leave out (or falsify) a build to skip trait reconstruction
@@ -212,6 +259,7 @@ traits:
 
 sampling_year_coloring:
   bdbv/all-outbreaks: true
+  bdbv/all-outbreaks-grafted: true
   sudv/all-outbreaks: true
   ebov/all-outbreaks: true
   ebov/west-africa-2014: true
@@ -254,5 +302,10 @@ export:
 
   bdbv/drc-uganda-2026:
     auspice_config: "defaults/auspice-config_bdbv_drc-uganda-2026.json"
+    description: ../nextclade/defaults/description.md
+    warning: *bdbv_warning
+
+  bdbv/all-outbreaks-grafted:
+    auspice_config: "defaults/auspice-config_bdbv_all-outbreaks.json"
     description: ../nextclade/defaults/description.md
     warning: *bdbv_warning

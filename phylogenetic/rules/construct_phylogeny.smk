@@ -181,3 +181,55 @@ rule refine:
             --seed 0 \
             {params.args}
         """
+
+def _graft_builds():
+    """Build pairs whose tree_raw.nwk is produced by grafting rather than by `augur tree`"""
+    return list(config.get('graft', {}).keys())
+
+def _graft_wildcard_pattern(index):
+    """Regex matching only the {species} (index 0) or {build} (index 1) of a grafted build.
+    Falls back to a pattern which cannot match when no build uses grafting.
+    """
+    values = sorted({pair.split('/')[index] for pair in _graft_builds()})
+    return "|".join(values) if values else r"(?!)"
+
+def _graft_source(wildcards, key):
+    return config['graft'][f"{wildcards.species}/{wildcards.build}"][key]
+
+ruleorder: graft > tree
+
+rule graft:
+    """Splice a donor build's topology into a backbone build's tree.
+
+    The result replaces `augur tree` for the grafted build; everything
+    downstream (collapse, refine, ancestral, export, ...) is unchanged.
+
+    Both source builds name their internal nodes NODE_xxxx, so the donor's
+    names are prefixed to keep node data (which is keyed by node name) from
+    being mixed between unrelated nodes of the two trees.
+    """
+    input:
+        backbone = lambda w: f"results/{_graft_source(w, 'backbone')}/tree.nwk",
+        outbreak = lambda w: f"results/{_graft_source(w, 'outbreak')}/tree.nwk",
+        metadata = "results/{species}/{build}/metadata.tsv",
+    output:
+        tree = "results/{species}/{build}/tree_raw.nwk",
+    params:
+        script = os.path.join(workflow.basedir, "scripts", "graft_outbreak_tree.py"),
+        prefix = lambda w: config['graft'][f"{w.species}/{w.build}"].get('donor_node_prefix', 'OB_'),
+    wildcard_constraints:
+        species = _graft_wildcard_pattern(0),
+        build = _graft_wildcard_pattern(1),
+    log:
+        "logs/{species}/{build}/graft.txt"
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {params.script} \
+            --backbone-tree {input.backbone:q} \
+            --outbreak-tree {input.outbreak:q} \
+            --metadata {input.metadata:q} \
+            --prefix {params.prefix:q} \
+            --output {output.tree:q}
+        """
