@@ -107,19 +107,14 @@ mask:
      # which influence our masking ranges
      beginning: &bdbv-mask-beginning 65
      end: &bdbv-mask-end 472
-     sites:
-      - 2874 # heavily reverted site
-      - 2923 # heavily reverted site
-      - 3287 # heavily reverted site
-      - 5246 # very homoplasic, and 1/4 sites are Ns
-      - 7461 # a polymorphic site in a variable region in GP that conflicts with outgroup rooting.
+     sites: &bdbv-mask-sites
+      - 5246 # 167 events, and 1/4 of its calls are Ns
+      - 7423 # 8 events, artefactual mutation pattern
+      - 7476 # 7 events, artefactual mutation pattern
   bdbv/drc-uganda-2026:
      beginning: *bdbv-mask-beginning
      end: *bdbv-mask-end
-     sites:
-       - 5246 # very homoplasic, and 1/4 sites are Ns
-       - 7423
-       - 7476
+     sites: *bdbv-mask-sites
 
 # per-build `augur tree` args. For CMAPLE instead of IQ-TREE:
 #   --override-default-args --tree-builder-args="--pathogen-force --redo"
