@@ -157,6 +157,7 @@ refine:
     --timetree
     --date-inference joint
     --keep-polytomies
+    --root PP_00712Q8 PP_0076RGS
 
 refine_adar_mutations_removed:
   bdbv/drc-uganda-2026: >-
@@ -226,6 +227,10 @@ count_mutations:
     counts: 0,1,2,3,4,5,6,7+
     cds: [GP]
 
+
+lineages:
+  bdbv/drc-uganda-2026:
+    definitions: ../shared/bdbv/lineages/lineage-definitions_bdbv_drc-uganda-2026.tsv
 
 label_outbreaks:
   ebov/all-outbreaks: true
