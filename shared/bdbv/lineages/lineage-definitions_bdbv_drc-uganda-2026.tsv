@@ -2,11 +2,16 @@
 # Color ordering is derived from the lineage order here. Add a child lineage
 # directly under its parent, not at the bottom.
 # For lineage descriptions see lineage-descriptions_bdbv_drc-uganda-2026.tsv
+#
+# A's sites are mutations on the outbreak stem, derived relative to the rest of
+# BDBV. Sites that merely differ from NC_014373.1 do not work: the reference is
+# itself a BDBV genome, so some of those differences are ancestral and place A
+# at the root of any tree that includes pre-2026 genomes.
 clade	gene	site	alt
 
-A	nuc	3554	A
-A	nuc	4004	T
-A	nuc	15721	A
+A	nuc	832	A
+A	nuc	6979	T
+A	nuc	14590	G
 
 A.1	clade	A
 A.1	nuc	10319	G
