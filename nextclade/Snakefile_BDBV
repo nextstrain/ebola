@@ -12,8 +12,16 @@ workdir: workflow.current_basedir
 configfile: "defaults/config.yaml"
 
 
-default_update_message = (
-    "Include 2026 Outbreak sequences; add outbreak annotation; data source is now pathoplexus"
+# Interpolated into the double-quoted printf format of rule generate_changelog:
+# the \n are expanded there, and backticks or % would not survive.
+default_update_message = "\\n".join(
+    [
+        " - Include 2026 outbreak sequences; data source is now Pathoplexus",
+        " - Add an outbreak annotation (Bdbv-2007, Bdbv-2012, Bdbv-2026)",
+        " - Add a lineage annotation for the 2026 DRC/Uganda outbreak (A, A.1, A.2, A.2.1)",
+        " - The reference tree now spans all known BDBV outbreaks, not the 2026 outbreak alone,"
+        " so 2007 and 2012 genomes place on their own clades instead of on the outbreak stem",
+    ]
 )
 
 species = ["bdbv"]

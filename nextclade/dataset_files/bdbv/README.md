@@ -3,7 +3,7 @@
 | Key                    | Value                                                                           |
 | ---------------------- | ------------------------------------------------------------------------------- |
 | authors                | [Richard Neher](https://neherlab.org) |
-| data source            | Genbank                                             |
+| data source            | [Pathoplexus](https://pathoplexus.org)              |
 | nextclade dataset path | nextstrain/orthoebolavirus/bdbv                     |
 | annotation             | [NC_014373.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_014373.1)                   |
 
