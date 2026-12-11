@@ -27,6 +27,11 @@
       "type":"categorical"
     },
     {
+      "key": "outbreak",
+      "title": "Outbreak",
+      "type": "categorical"
+    },
+    {
       "key": "country",
       "title": "Country",
       "type": "categorical"
@@ -39,6 +44,11 @@
     {
       "key": "dataUseTerms",
       "title": "Data use terms",
+      "type": "categorical"
+    },
+    {
+      "key": "lineage",
+      "title": "Lineage",
       "type": "categorical"
     }
   ],
@@ -53,7 +63,8 @@
   "filters": [
     "country",
     "division",
-    "author"
+    "author",
+    "lineage"
   ],
   "metadata_columns": [
     "PPX_accession",

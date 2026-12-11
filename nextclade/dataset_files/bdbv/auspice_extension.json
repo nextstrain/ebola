@@ -5,6 +5,12 @@
         "displayName": "Outbreak",
         "description": "Annotation of recent outbreaks",
         "skipAsReference": false
+    },
+    {
+        "name": "lineage",
+        "displayName": "Lineage",
+        "description": "Lineage within the 2026 DRC/Uganda outbreak; blank for genomes outside it",
+        "skipAsReference": false
     }
     ],
     "ref_nodes": {

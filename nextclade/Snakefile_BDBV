@@ -23,6 +23,19 @@ wildcard_constraints:
     species="|".join(species),
 
 
+# The reference tree comes from the phylogenetic workflow rather than being
+# inferred here. Re-inferring it from a few hundred sequences does not resolve
+# the base of the 2026 outbreak, and the resulting rake smears the outbreak's
+# early mutations across its stem: in the 2026-10-26 dataset that put A17509G on
+# a node subtending 477 of 478 outbreak tips and G17509A on the branch below it,
+# making a derived marker look ancestral to the whole outbreak.
+phylogenetic_build = {"bdbv": "bdbv/all-outbreaks-grafted"}
+
+
+def phylo(fname):
+    return lambda w: f"../phylogenetic/results/{phylogenetic_build[w.species]}/{fname}"
+
+
 # This is the default rule that Snakemake will run when there are no specified targets.
 # The default output of the Nextclade workflow is usually the produced Nextclade dataset.
 # See Nextclade docs on expected naming conventions of dataset files
@@ -34,139 +47,66 @@ rule all:
         nextclade_changelog=expand("datasets/{species}/CHANGELOG.md", species=species),
         #test_dataset="test_out",
 
-rule merge_data:
-    input:
-        data=expand("../ingest/results/{{species}}/sequences_{dut}.fasta", dut=['open', 'restricted']),
-        metadata=expand("../ingest/results/{{species}}/metadata_{dut}.tsv", dut=['open', 'restricted']),
-    output:
-        merged_data="results/{species}/sequences_merged.fasta",
-        merged_metadata="results/{species}/metadata_merged.tsv",
-    shell:
-        """
-        cat {input.data} > {output.merged_data}
-        # keep only the first file's header row
-        awk 'NR == 1 || FNR > 1' {input.metadata} > {output.merged_metadata}
-        """
-
-rule filter:
-    input:
-        data="results/{species}/sequences_merged.fasta",
-        metadata="results/{species}/metadata_merged.tsv",
-        exclude="defaults/exclude_{species}.txt",
-    output:
-        filtered_data="results/{species}/sequences.fasta",
-        filtered_metadata="results/{species}/metadata_raw.tsv",
-    params:
-        min_length=18000,
-    shell:
-        """
-        augur filter --metadata-id-columns accession --sequences {input.data} --metadata {input.metadata} \
-                     --min-length {params.min_length} \
-                     --subsample-max-sequences 500 \
-                     --subsample-seed 0 \
-                     --group-by year month \
-                     --exclude {input.exclude} \
-                     --output-sequences {output.filtered_data} \
-                     --output-metadata {output.filtered_metadata}
-        """
-
-
 rule add_strain_name:
+    """Display names for the dataset tree: accession|admin division|CODE/date.
+
+    The phylogenetic workflow keys everything on the bare accession, which is
+    its `id` column; `accession` is added here because augur is told to use it
+    as the id column throughout this workflow.
+    """
     input:
-        metadata="results/{species}/metadata_raw.tsv",
+        metadata=phylo("metadata.tsv"),
     output:
         metadata_with_strain="results/{species}/metadata.tsv",
     run:
         import pandas as pd
 
-        metadata = pd.read_csv(input.metadata, sep="\t")
+        metadata = pd.read_csv(input.metadata, sep="\t", dtype=str)
+        metadata["accession"] = metadata["id"]
         def get_country_code(country):
             return {"Uganda": "UGA", "Democratic Republic of the Congo": "COD", "Congo": "COG"}.get(country, country)
-        def get_admindiv(row):
-            return row["location"] if not pd.isna(row["location"]) else row["division"]
+        def first_set(row, *columns):
+            # Historical genomes often carry only a country and a year.
+            for column in columns:
+                if column in row and not pd.isna(row[column]):
+                    return row[column]
+            return "?"
         metadata["strain"] = metadata.apply(
-            lambda row: f"{row['accession']}|{get_admindiv(row)}|{get_country_code(row['country'])}/{row['date']}",
+            lambda row: f"{row['accession']}"
+                        f"|{first_set(row, 'location', 'division', 'country')}"
+                        f"|{get_country_code(first_set(row, 'country'))}"
+                        f"/{first_set(row, 'date', 'year')}",
             axis=1,
         )
         metadata.to_csv(output.metadata_with_strain, sep="\t", index=False)
 
 
-rule align:
-    input:
-        data="results/{species}/sequences.fasta",
-        reference="../shared/{species}/reference.fasta",
-        pathogen_json="dataset_files/{species}/pathogen.json",
-        annotation_gff="../shared/{species}/annotation.gff",
-    output:
-        aligned="results/{species}/aligned.fasta",
-    shell:
-        """
-        nextclade run --input-ref {input.reference} \
-                      --input-pathogen-json {input.pathogen_json} \
-                      --input-annotation {input.annotation_gff} \
-                      --output-fasta {output.aligned} \
-                      --output-translations results/{wildcards.species}/translations.{{cds}}.fasta \
-                      {input.data}
-        """
-
-
-rule mask:
-    input:
-        data="results/{species}/aligned.fasta",
-    output:
-        masked_data="results/{species}/masked.fasta",
-    params:
-        mask_beginning=50,
-        mask_end=50,
-    shell:
-        """
-        augur mask --sequences {input.data} \
-                    --mask-from-beginning {params.mask_beginning} \
-                    --mask-from-end {params.mask_end} \
-                    --output {output.masked_data}
-        """
-
-
-rule tree:
-    input:
-        aligned="results/{species}/masked.fasta",
-    output:
-        tree="results/{species}/tree_raw.nwk",
-    shell:
-        """
-        augur tree \
-            --alignment {input.aligned} \
-            --tree-builder-args "--seqtype DNA --polytomy -seed 0" \
-            --output {output.tree}
-        """
-
-
-rule refine:
-    input:
-        tree="results/{species}/tree_raw.nwk",
-        metadata="results/{species}/metadata.tsv",
-    output:
-        refined_tree="results/{species}/tree.nwk",
-    shell:
-        """
-        augur refine --tree {input.tree} \
-                     --metadata {input.metadata} \
-                     --root mid_point \
-                     --keep-polytomies \
-                     --seed 0 \
-                     --output-tree {output.refined_tree}
-        """
-
-
-cds = {"bdbv": ["NP", "VP35", "VP40", "GP", "GP_003", "VP30", "VP24", "L"], "l": ["RdRp"], "s": ["N", "NSs"]}
+cds = {"bdbv": ["NP", "VP35", "VP40", "GP", "GP_003", "VP30", "VP24", "L"]}
 
 
 rule ancestral:
+    """Reconstruct ancestral sequences with the root pinned to the reference.
+
+    The phylogenetic workflow's muts.json cannot be reused: it leaves the root
+    inferred, and Nextclade requires the reference tree's root to be the
+    dataset's reference sequence, rejecting the dataset outright otherwise.
+    Everything downstream is derived from this file rather than from the
+    phylogenetic workflow's node data, so that the mutations, the outbreak
+    annotation and the lineage calls in the dataset are all one reconstruction.
+    """
     input:
-        tree="results/{species}/tree.nwk",
-        aligned="results/{species}/aligned.fasta",
+        tree=phylo("tree.nwk"),
+        # The unmasked alignment on purpose. The tree is built from the masked
+        # one, but a reference tree whose nodes are blank over the ~540 masked
+        # bases charges every query with private mutations there: with the
+        # masked alignment the 2026 examples come back with 14 private
+        # substitutions each and fail QC.
+        aligned=phylo("subsampled.fasta"),
         reference="../shared/{species}/reference.gb",
-        root="../shared/{species}/reference.gb",
+        translations=lambda w: expand(
+            "../phylogenetic/results/{species}/translations/{gene}.fasta",
+            species=w.species, gene=cds[w.species],
+        ),
     output:
         ancestral_seqs="results/{species}/muts.json",
     params:
@@ -175,16 +115,34 @@ rule ancestral:
         """
         augur ancestral --tree {input.tree} \
                         --annotation {input.reference} \
-                        --root-sequence {input.root} \
-                        --translations results/{wildcards.species}/translations.%GENE.fasta \
+                        --root-sequence {input.reference} \
+                        --translations ../phylogenetic/results/{wildcards.species}/translations/%GENE.fasta \
                         --genes {params.cds} \
-                       --alignment {input.aligned} \
-                       --output-node-data {output.ancestral_seqs}
+                        --alignment {input.aligned} \
+                        --output-node-data {output.ancestral_seqs}
         """
+
+
+rule lineages:
+    input:
+        tree=phylo("tree.nwk"),
+        clades="../shared/{species}/lineages/lineage-definitions_{species}_drc-uganda-2026.tsv",
+        mutations="results/{species}/muts.json",
+    output:
+        clades="results/{species}/lineages.json",
+    shell:
+        """
+        augur clades --tree {input.tree} \
+                    --clades {input.clades} \
+                    --mutations {input.mutations} \
+                    --membership-name lineage --label-name lineage \
+                    --output-node-data {output.clades}
+        """
+
 
 rule outbreaks:
     input:
-        tree="results/{species}/tree.nwk",
+        tree=phylo("tree.nwk"),
         clades="dataset_files/{species}/outbreaks.tsv",
         mutations="results/{species}/muts.json",
     output:
@@ -240,12 +198,14 @@ rule generate_changelog:
 
 rule export:
     input:
-        tree="results/{species}/tree.nwk",
+        tree=phylo("tree.nwk"),
         metadata="results/{species}/metadata.tsv",
         ancestral_seqs="results/{species}/muts.json",
+        lineages="results/{species}/lineages.json",
         auspice_config="results/{species}/auspice_config.json",
         outbreaks="results/{species}/outbreaks.json",
         description="dataset_files/{species}/description.md",
+        lat_longs="../phylogenetic/defaults/lat_longs.tsv",
     output:
         auspice_tree="results/{species}/tree.json",
     shell:
@@ -254,8 +214,9 @@ rule export:
                     --metadata {input.metadata} \
                     --metadata-id-columns accession \
                     --description {input.description} \
+                    --lat-longs {input.lat_longs} \
                     --auspice-config {input.auspice_config}  \
-                    --node-data {input.ancestral_seqs} {input.outbreaks}\
+                    --node-data {input.ancestral_seqs} {input.outbreaks} {input.lineages} \
                     --include-root-sequence-inline \
                     --output {output.auspice_tree} \
         """
@@ -292,7 +253,7 @@ rule replace_taxon_names:
 
 rule example_sequences:
     input:
-        sequences="results/{species}/sequences.fasta",
+        sequences=phylo("subsampled.fasta"),
         metadata="results/{species}/metadata.tsv",
     output:
         example_sequences="results/{species}/example_sequences.fasta",
