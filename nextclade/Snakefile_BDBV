@@ -136,7 +136,8 @@ rule tree:
         """
         augur tree \
             --alignment {input.aligned} \
-            --tree-builder-args "--seqtype DNA --polytomy -seed 0" \
+            --tree-builder-args "--polytomy -seed 0 -T 4" \
+            --nthreads 4 \
             --output {output.tree}
         """
 

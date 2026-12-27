@@ -30,8 +30,8 @@ rule tree:
         augur tree --alignment {input.sequences} \
         --output {output.tree} \
         --method iqtree \
-        --tree-builder-args "-seed 0" \
-        --nthreads 8
+        --tree-builder-args "-seed 0 -T 4" \
+        --nthreads 4
         """
 
 rule refine:

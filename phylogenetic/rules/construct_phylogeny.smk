@@ -58,7 +58,7 @@ def args_for_tree(wildcards):
     build_options = config['tree'].get(f"{wildcards.species}/{wildcards.build}",False)
     if build_options:
         return build_options
-    return '--tree-builder-args="-seed 0"'
+    return '--tree-builder-args="-seed 0 -T 4"'
 
 rule tree:
     """Building tree"""
