@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """
-Add reconstructed and epicenter location columns to the BDBV metadata.
+Add reconstructed and epicenter location columns to the BDBV metadata, and
+generate the matching lat-long entries so maintainers don't have to duplicate
+them by hand.
 
 Copies the existing `location` column into two new columns:
   - `location_reconstructed`: a verbatim copy of `location`, used as the trait
     whose ancestral state is reconstructed up the tree.
   - `location_epicenter`: a copy of `location_reconstructed` in which the
     epicenter health zones are collapsed into a single combined value.
+
+The input lat-longs TSV is expected to provide coordinates for the `location`
+key only. This script copies those coordinates to matching `location_reconstructed`
+and `location_epicenter` entries (collapsing the epicenter zones into a single
+`EPICENTER_JOINT_NAME` entry) and appends them to the output lat-longs TSV.
 """
 
 import argparse
 import csv
+import sys
 
 ORIGINAL_KEY = "location"
 INFERRED_KEY = "location_reconstructed"
@@ -18,12 +26,19 @@ AUGMENTED_KEY = "location_epicenter"
 
 EPICENTER_ZONES = ["Bunia", "Mongbwalu", "Rwampara"]
 EPICENTER_JOINT_NAME = "Bunia|Mongbwalu|Rwampara"
+EPICENTER_LAT_LONG_VALUE = (1.6988203333, 30.1275513333)
 
 
-def process_locations(metadata_path, output_path, log_path):
+def process_metadata(metadata_path, output_path, log):
+    """
+    Write the metadata to `output_path` with the added `location_reconstructed`
+    and `location_epicenter` columns, and return the set of observed `location`
+    values (in first-seen order).
+    """
+    observed_locations = {}  # dict used as an ordered set
     epicenter_count = 0
 
-    with open(output_path, "w") as output, open(metadata_path, "r") as metadata, open(log_path, "w") as log:
+    with open(output_path, "w") as output, open(metadata_path, "r") as metadata:
         metadata_reader = csv.DictReader(metadata, delimiter="\t")
         header = metadata_reader.fieldnames + [INFERRED_KEY, AUGMENTED_KEY]
 
@@ -36,6 +51,7 @@ def process_locations(metadata_path, output_path, log_path):
                 writer.writerow(row)
                 continue
             else:
+                observed_locations[location] = None
                 row[INFERRED_KEY] = row[ORIGINAL_KEY]
                 if row[INFERRED_KEY] in EPICENTER_ZONES:
                     row[AUGMENTED_KEY] = EPICENTER_JOINT_NAME
@@ -44,17 +60,102 @@ def process_locations(metadata_path, output_path, log_path):
                     row[AUGMENTED_KEY] = row[INFERRED_KEY]
             writer.writerow(row)
 
-        log.write(f"Writing {INFERRED_KEY} as a copy of {ORIGINAL_KEY}\n")
-        log.write(f"Writing {AUGMENTED_KEY} as a copy of {ORIGINAL_KEY}, merging epicenter locations into a single value\n")
-        log.write(f"{epicenter_count} Samples recorded as {AUGMENTED_KEY} = {EPICENTER_JOINT_NAME}\n")
+    log.write(f"Writing {INFERRED_KEY} as a copy of {ORIGINAL_KEY}\n")
+    log.write(f"Writing {AUGMENTED_KEY} as a copy of {ORIGINAL_KEY}, merging epicenter locations into a single value\n")
+    log.write(f"{epicenter_count} Samples recorded as {AUGMENTED_KEY} = {EPICENTER_JOINT_NAME}\n")
+
+    return list(observed_locations)
+
+
+def read_lat_longs(lat_longs_path):
+    """
+    Read the lat-longs TSV, returning:
+      - `raw_lines`: every line verbatim (comments and empty lines included), so
+        the output can preserve the input file's structure.
+      - `location_coords`: {value: (lat, long)} for rows with the `location` key,
+        preserving the lat/long strings exactly as written.
+    """
+    raw_lines = []
+    location_coords = {}
+
+    with open(lat_longs_path, "r") as fh:
+        for line in fh:
+            raw_lines.append(line.rstrip("\n"))
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) < 4:
+                continue
+            key, value, lat, lon = fields[0], fields[1], fields[2], fields[3]
+            if key == ORIGINAL_KEY:
+                location_coords[value] = (lat, lon)
+
+    return raw_lines, location_coords
+
+
+def write_lat_longs(output_path, raw_lines, location_coords, observed_locations, log):
+    """
+    Write out the lat-longs TSV: the original lines verbatim, followed by
+    generated `location_reconstructed` and `location_epicenter` entries derived
+    from the `location` values.
+    """
+    # Loudly warn about any observed location missing coordinates
+    missing = [loc for loc in observed_locations if loc not in location_coords]
+    if missing:
+        banner = "!" * 72
+        warning = (
+            f"\n{banner}\n"
+            f"WARNING: {len(missing)} location value(s) in the metadata have no "
+            f"entry under the '{ORIGINAL_KEY}' key in the lat-longs TSV:\n"
+            + "\n".join(f"  - {loc}" for loc in missing)
+            + f"\nThese will NOT be given coordinates for '{INFERRED_KEY}' / "
+            f"'{AUGMENTED_KEY}'.\n{banner}\n"
+        )
+        print(warning, file=sys.stderr)
+        log.write(warning)
+
+    with open(output_path, "w") as output:
+        for line in raw_lines:
+            output.write(f"{line}\n")
+
+        # location_reconstructed: a copy of every location
+        output.write(f"\n# {INFERRED_KEY} (generated from the '{ORIGINAL_KEY}' key by process-bdbv-locations.py)\n")
+        count = 0
+        for loc in location_coords:
+            lat, lon = location_coords[loc]
+            output.write(f"{INFERRED_KEY}\t{loc}\t{lat}\t{lon}\n")
+            count+=1
+        log.write(f"Writing {count} lat-long values for {INFERRED_KEY}\n")
+
+
+        # location_epicenter: a copy of every observed location, with the
+        # epicenter zones collapsed into a single combined entry
+        count = 0
+        output.write(f"\n# {AUGMENTED_KEY} (generated from the '{ORIGINAL_KEY}' key by process-bdbv-locations.py for values found in the metadata)\n")
+        for loc in location_coords:
+            if loc in EPICENTER_ZONES or loc not in location_coords:
+                continue
+            lat, lon = location_coords[loc]
+            output.write(f"{AUGMENTED_KEY}\t{loc}\t{lat}\t{lon}\n")
+            count+=1
+        epi_lat, epi_lon = EPICENTER_LAT_LONG_VALUE
+        output.write(f"{AUGMENTED_KEY}\t{EPICENTER_JOINT_NAME}\t{epi_lat}\t{epi_lon}\n")
+        count+=1
+        log.write(f"Writing {count} lat-long values for {AUGMENTED_KEY} (including one for {EPICENTER_JOINT_NAME})\n")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--metadata", required=True, help="Input metadata TSV")
+    parser.add_argument("--lat-longs", required=True, help="Input lat-longs TSV (providing the 'location' key)")
     parser.add_argument("--output", required=True, help="Output metadata TSV with added location columns")
-    parser.add_argument("--log", required=True, help="Log file recording the epicenter sample count")
+    parser.add_argument("--output-lat-longs", required=True, help="Output lat-longs TSV with generated entries")
+    parser.add_argument("--log", required=True, help="Log file")
 
     args = parser.parse_args()
 
-    process_locations(args.metadata, args.output, args.log)
+    with open(args.log, "w") as log:
+        observed_locations = process_metadata(args.metadata, args.output, log)
+        raw_lines, location_coords = read_lat_longs(args.lat_longs)
+        write_lat_longs(args.output_lat_longs, raw_lines, location_coords, observed_locations, log)

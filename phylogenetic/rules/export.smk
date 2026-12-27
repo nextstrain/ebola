@@ -75,12 +75,27 @@ def _colors(wildcards):
     return f"results/{wildcards.species}/{wildcards.build}/colors.tsv"
 
 
-BASE_LAT_LONGS = os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv')
+def default_lat_longs(wildcards):
+    """
+    The base lat-longs TSV. For bdbv this is the extended file (produced by
+    `process_bdbv_locations`) which adds the generated location_reconstructed
+    and location_epicenter entries; otherwise it's the shared defaults file.
+    """
+    if wildcards.species == 'bdbv':
+        return f"results/{wildcards.species}/lat_longs_extended.tsv"
+    return os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv')
+
+def lat_longs_for_export(wildcards):
+    if config['export'][f"{wildcards.species}/{wildcards.build}"].get('lat_longs'):
+        return f"results/{wildcards.species}/{wildcards.build}/lat_longs.tsv"
+    else:
+        return default_lat_longs(wildcards)
+
 
 rule concatenate_lat_longs:
-    """Config defined lat_longs TSV will be joined with the BASE_LAT_LONGS file if specified"""
+    """Config defined lat_longs TSV will be joined with the default lat_longs file if specified"""
     input:
-        base = BASE_LAT_LONGS,
+        base = default_lat_longs,
         user = lambda w: config['export'][f"{w.species}/{w.build}"]['lat_longs'], # relative to analysis directory
     output:
         lat_longs = "results/{species}/{build}/lat_longs.tsv",
@@ -144,7 +159,7 @@ rule export:
             else f"results/{wildcards.species}/{wildcards.build}/tree.nwk",
         metadata = "results/{species}/{build}/metadata.tsv",
         node_data_jsons = node_data_files,
-        lat_longs = lambda w: "results/{species}/{build}/lat_longs.tsv" if config['export'][f"{w.species}/{w.build}"].get('lat_longs') else BASE_LAT_LONGS,
+        lat_longs = lat_longs_for_export,
         auspice_config = _auspice_configs,
         colors = _colors,
     output:
