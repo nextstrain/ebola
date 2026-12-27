@@ -7,44 +7,15 @@ rule process_bdbv_locations:
         metadata = "results/{species}/metadata_extended_updated_geo.tsv"
     log:
         log_file = "logs/{species}/process_locations.txt"
-    run:
-        import csv
-        inferred_key = 'location_reconstructed'
-        augmented_key = 'location_epicenter'
-
-        epicenter_zones = ["Bunia", "Mongbwalu", "Rwampara"]
-        epicenter_joint_name = "Bunia|Mongbwalu|Rwampara"
-        epicenter_count = 0
-
-        log_fh = open(log.log_file, 'w')
-
-        with open(output.metadata, 'w') as output:
-            with open(input.metadata,'r') as metadata:
-
-                metadata_reader = csv.DictReader(metadata,delimiter="\t")
-                header = metadata_reader.fieldnames + [inferred_key,augmented_key]
-
-                writer = csv.DictWriter(output, fieldnames=header,delimiter="\t")
-                writer.writeheader()
-
-                for row in metadata_reader:
-                    location = row.get('location')
-                    if not location: # some samples do not have locations in the metadata
-                        writer.writerow(row)
-                        continue
-                    else:
-                        row[inferred_key] = row['location']
-                        if row[inferred_key] in epicenter_zones:
-                            row[augmented_key] = epicenter_joint_name
-                            epicenter_count+=1
-                        else:
-                            row[augmented_key] = row[inferred_key]
-                    writer.writerow(row)
-
-        with open(log.log_file,'w') as l:
-            l.write(f"{epicenter_count} Samples recorded as {augmented_key} = {epicenter_joint_name}")
-
-
+    params:
+        script = os.path.join(workflow.basedir, "scripts", "process-bdbv-locations.py"),
+    shell:
+        r"""
+        python3 {params.script:q} \
+            --metadata {input.metadata:q} \
+            --output {output.metadata:q} \
+            --log {log.log_file:q}
+        """
 
 
 rule subsample:
@@ -52,8 +23,8 @@ rule subsample:
         config = "results/{species}/{build}/subsample_config.yaml",
         sequences = "results/{species}/alignment.fasta",
         metadata = lambda w: f"results/{w.species}/metadata_extended.tsv" \
-        if w.species!='bdbv' \
-        else f"results/{w.species}/metadata_extended_updated_geo.tsv" ,
+            if w.species!='bdbv' \
+            else f"results/{w.species}/metadata_extended_updated_geo.tsv" ,
         # note: get_referenced_files will use the env variable AUGUR_SEARCH_PATHS
         referenced_files = lambda w: get_referenced_files(f"results/{w.species}/{w.build}/subsample_config.yaml")
     output:
