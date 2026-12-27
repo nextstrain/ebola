@@ -4,9 +4,11 @@ rule process_bdbv_locations:
     input:
         metadata = "results/{species}/metadata_extended.tsv",
         lat_longs = os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv'),
+        color_ordering = resolve_config_path("defaults/color_ordering.tsv"),
     output:
         metadata = "results/{species}/metadata_extended_updated_geo.tsv",
         lat_longs = "results/{species}/lat_longs_extended.tsv",
+        color_ordering = "results/{species}/color_ordering_extended.tsv",
     log:
         log_file = "logs/{species}/process_locations.txt"
     params:
@@ -16,11 +18,12 @@ rule process_bdbv_locations:
         python3 {params.script:q} \
             --metadata {input.metadata:q} \
             --lat-longs {input.lat_longs:q} \
+            --color-ordering {input.color_ordering:q} \
             --output {output.metadata:q} \
             --output-lat-longs {output.lat_longs:q} \
+            --output-color-ordering {output.color_ordering:q} \
             --log {log.log_file:q}
         """
-
 
 rule subsample:
     input:

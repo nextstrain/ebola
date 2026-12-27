@@ -124,10 +124,21 @@ def _auspice_configs(wildcards):
     return jsons
 
 
+def default_color_ordering(wildcards):
+    """
+    The base color-ordering TSV. For bdbv this is the extended file (produced by
+    `process_bdbv_locations`) which adds the generated location_reconstructed
+    and location_epicenter entries; otherwise it's the shared defaults file.
+    """
+    if wildcards.species == 'bdbv':
+        return f"results/{wildcards.species}/color_ordering_extended.tsv"
+    return resolve_config_path("defaults/color_ordering.tsv")(wildcards)
+
+
 rule colors:
     """Generate colors from geographic ordering"""
     input:
-        ordering = resolve_config_path("defaults/color_ordering.tsv"),
+        ordering = default_color_ordering,
         color_schemes = resolve_config_path("defaults/color_schemes.tsv"),
         metadata = "results/{species}/{build}/metadata.tsv",
     output:
