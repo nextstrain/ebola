@@ -66,12 +66,13 @@ def _description(wildcards):
 
 def _colors(wildcards):
     """
-    Returns a list of arguments to be supplied to `augur export v2` for custom, per-dataset
-    colors (if defined in config).
+    Returns the path to the colors TSV for `augur export v2`: either a custom,
+    per-dataset colors file (if defined in config) or the per-build colors TSV
+    generated from defaults/color_ordering.tsv.
     """
     if fname:=config['export'][f"{wildcards.species}/{wildcards.build}"].get('colors'):
-        return ['--colors', resolve_config_path(fname)({})]
-    return []
+        return resolve_config_path(fname)(wildcards)
+    return f"results/{wildcards.species}/{wildcards.build}/colors.tsv"
 
 
 BASE_LAT_LONGS = os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv')
@@ -108,6 +109,32 @@ def _auspice_configs(wildcards):
     return jsons
 
 
+rule colors:
+    """Generate colors from geographic ordering"""
+    input:
+        ordering = resolve_config_path("defaults/color_ordering.tsv"),
+        color_schemes = resolve_config_path("defaults/color_schemes.tsv"),
+        metadata = "results/{species}/{build}/metadata.tsv",
+    output:
+        colors = "results/{species}/{build}/colors.tsv",
+    params:
+        script = os.path.join(workflow.basedir, "scripts", "assign-colors.py"),
+    benchmark:
+        "benchmarks/{species}/{build}/colors.txt"
+    log:
+        "logs/{species}/{build}/colors.txt"
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {params.script:q} \
+            --ordering {input.ordering:q} \
+            --color-schemes {input.color_schemes:q} \
+            --metadata {input.metadata:q} \
+            --output {output.colors:q}
+        """
+
+
 rule export:
     """Exporting data files for for auspice"""
     input:
@@ -119,12 +146,12 @@ rule export:
         node_data_jsons = node_data_files,
         lat_longs = lambda w: "results/{species}/{build}/lat_longs.tsv" if config['export'][f"{w.species}/{w.build}"].get('lat_longs') else BASE_LAT_LONGS,
         auspice_config = _auspice_configs,
+        colors = _colors,
     output:
         auspice_json = "auspice/ebola_{species}_{build}.json" # TODO XXX remap name to match URLs?
     params:
         warning = _warning,
         description = _description,
-        colors = _colors,
     benchmark:
         "benchmarks/{species}/{build}/export.txt"
     log:
@@ -140,7 +167,7 @@ rule export:
             --node-data {input.node_data_jsons:q} \
             --lat-longs {input.lat_longs:q} \
             --include-root-sequence-inline \
-            {params.colors:q} \
+            --colors {input.colors:q} \
             {params.warning:q} \
             {params.description:q} \
             --output {output.auspice_json:q}

@@ -1,0 +1,2417 @@
+# Geographic color ordering for Nextstrain ebola builds.
+# Used with scripts/assign-colors.py and defaults/color_schemes.tsv.
+# Places are ordered geographically (roughly West to East) so nearby regions
+# receive similar colors and distant regions receive contrasting colors.
+# An optional 3rd column assigns a regional palette so focal Ituri health zones
+# span a wide blue-to-orange rainbow while external provinces/countries stand
+# out in distinct non-overlapping color families (brown, purple, magenta, red).
+
+# Countries
+# Americas
+country	Canada
+country	USA
+country	Mexico
+country	Guatemala
+country	Cuba
+country	Panama
+country	Colombia
+country	Venezuela
+country	Ecuador
+country	Brazil
+country	Bolivia
+country	Chile
+country	Argentina
+country	Uruguay
+# Europe (West to East)
+country	Iceland
+country	Portugal
+country	Spain
+country	Gibraltar
+country	Ireland
+country	United Kingdom
+country	France
+country	Belgium
+country	Netherlands
+country	Luxembourg
+country	Switzerland
+country	Germany
+country	Denmark
+country	Norway
+country	Sweden
+country	Finland
+country	Italy
+country	Austria
+country	Czech Republic
+country	Poland
+country	Slovakia
+country	Hungary
+country	Slovenia
+country	Croatia
+country	Bosnia and Herzegovina
+country	Serbia
+country	Serbia and Montenegro
+country	Albania
+country	Macedonia
+country	Greece
+country	Bulgaria
+country	Romania
+country	Moldova
+country	Estonia
+country	Latvia
+country	Lithuania
+country	Belarus
+country	Ukraine
+country	Cyprus
+country	Turkey
+country	Russia
+# North and West Africa (West to East)
+country	Morocco
+country	Algeria
+country	Tunisia
+country	Libya
+country	Egypt
+country	Mauritania
+country	Senegal
+country	Gambia
+country	Guinea-Bissau
+country	Guinea
+country	Sierra Leone
+country	Liberia
+country	Mali
+country	Côte d'Ivoire
+country	Cote d'Ivoire
+country	Burkina Faso
+country	Ghana
+country	Togo
+country	Benin
+country	Niger
+country	Nigeria
+# Central Africa (West to East)
+country	Cameroon
+country	Equatorial Guinea
+country	Gabon
+country	Republic of the Congo
+country	Central African Republic
+country	Chad
+country	Democratic Republic of the Congo
+country	Angola
+# East, Northeast, and Southern Africa
+country	Sudan
+country	South Sudan
+country	Uganda
+country	Rwanda
+country	Burundi
+country	Tanzania
+country	Kenya
+country	Ethiopia
+country	Somalia
+country	Zambia
+country	Malawi
+country	Mozambique
+country	Zimbabwe
+country	Botswana
+country	Namibia
+country	South Africa
+country	Lesotho
+country	Swaziland
+country	Mayotte
+country	Seychelles
+# Middle East, Asia, and Oceania
+country	Israel
+country	Lebanon
+country	Syria
+country	Iraq
+country	Iran
+country	Bahrain
+country	Qatar
+country	United Arab Emirates
+country	Oman
+country	Azerbaijan
+country	Kazakhstan
+country	Uzbekistan
+country	Kyrgyzstan
+country	Tajikistan
+country	Afghanistan
+country	Pakistan
+country	India
+country	Nepal
+country	Bhutan
+country	Sri Lanka
+country	Bangladesh
+country	Myanmar
+country	Thailand
+country	Cambodia
+country	Vietnam
+country	Malaysia
+country	Singapore
+country	Brunei
+country	Indonesia
+country	Philippines
+country	China
+country	Mongolia
+country	Hong Kong
+country	Taiwan
+country	South Korea
+country	Japan
+country	Australia
+country	Papua New Guinea
+country	Solomon Islands
+country	Palau
+country	New Caledonia
+country	Fiji
+country	New Zealand
+country	American Samoa
+
+# Divisions / Provinces
+# Guinea (West to East)
+division	Boke
+division	Boffa
+division	Fria
+division	Gaoual
+division	Koundara
+division	Conakry
+division	Dubreka
+division	Dubréka
+division	Coyah
+division	Forecariah
+division	Kindia
+division	Telimele
+division	Labe
+division	Lelouma
+division	Mali
+division	Koubia
+division	Tougue
+division	Pita
+division	Dalaba
+division	Mamou
+division	Dabola
+division	Dinguiraye
+division	Faranah
+division	Kouroussa
+division	Kankan
+division	Siguiri
+division	Mandiana
+division	Kerouane
+division	Kissidougou
+division	Gueckedou
+division	Macenta
+division	Beyla
+division	Nzerekore
+division	Nzerekore Region
+division	Lola
+division	Yomou
+division	Yamou
+division	Guinea
+# Sierra Leone (West to East)
+division	Western Area
+division	Western Urban
+division	Western Rural
+division	Port Loko
+division	Kambia
+division	Bombali
+division	Tonkolili
+division	Koinadugu
+division	Moyamba
+division	Bonthe
+division	Bo
+division	Pujehun
+division	Kenema
+division	Kono
+division	Kailahun
+division	Sierra Leone
+# Liberia (West to East)
+division	Grand Cape Mount
+division	Cape Mount
+division	Bomi
+division	Gbarpolu
+division	Lofa
+division	Montserrado
+division	Montesserrado
+division	Monstserrado
+division	Margibi
+division	Bong
+division	Grand Bassa
+division	Nimba
+division	Rivercess
+division	Sinoe
+division	Grand Gedeh
+division	River Gee
+division	Grand Kru
+division	Maryland
+division	Liberia
+# Côte d'Ivoire
+division	Bas-Sassandra
+# Nigeria (West to East)
+division	Lagos
+division	Port Harcourt
+division	Abuja
+# Democratic Republic of the Congo (West to East)
+division	Kongo-Central
+division	Kinshasa
+division	Bandundu
+division	Kwango
+division	Kwilu
+division	Maï-Ndombe
+division	Equateur
+division	Équateur
+division	Sud-Ubangi
+division	Nord-Ubangi
+division	Mongala
+division	Tshuapa
+division	Kasaï-Occidental
+division	Kasaï
+division	Kasaï-Central
+division	Kasaï-Oriental
+division	Sankuru
+division	Lomami
+division	Lualaba
+division	Haut-Lomami
+division	Haut-Katanga
+division	Tanganyika
+division	Orientale
+division	Bas-Uele
+division	Tshopo
+division	Maniema
+division	Sud-Kivu
+division	Nord-Kivu
+division	Isiro
+division	Haut-Uele
+division	Ituri
+# South Sudan
+division	Yambio
+division	South Sudan
+# Uganda (North/West to Central/East)
+division	Northern Region
+division	Western Region
+division	Hoima
+division	Central Region
+division	Eastern Region
+
+# Locations / Health Zones
+# Guinea (West to East)
+location	Boke
+location	Boffa
+location	Fria
+location	Gaoual
+location	Koundara
+location	Conakry
+location	Dubreka
+location	Dubréka
+location	Coyah
+location	Forecariah
+location	Kindia
+location	Telimele
+location	Labe
+location	Lelouma
+location	Mali
+location	Koubia
+location	Tougue
+location	Pita
+location	Dalaba
+location	Mamou
+location	Dabola
+location	Dinguiraye
+location	Faranah
+location	Kouroussa
+location	Kankan
+location	Siguiri
+location	Mandiana
+location	Kerouane
+location	Kissidougou
+location	Gueckedou
+location	Macenta
+location	Beyla
+location	Nzerekore
+location	Lola
+location	Yomou
+location	Yamou
+location	Guinea
+# Sierra Leone (West to East)
+location	Western Area
+location	Western Urban
+location	Western Rural
+location	Port Loko
+location	Kambia
+location	Bombali
+location	Tonkolili
+location	Koinadugu
+location	Moyamba
+location	Bonthe
+location	Bo
+location	Pujehun
+location	Kenema
+location	Kono
+location	Kailahun
+location	Sierra Leone
+# Liberia (West to East)
+location	Grand Cape Mount
+location	Bomi
+location	Gbarpolu
+location	Lofa
+location	Montserrado
+location	Bensonville
+location	Bonja
+location	Margibi
+location	Harbel
+location	Bong
+location	Grand Bassa
+location	Buchanan
+location	Nimba
+location	Rivercess
+location	Sinoe
+location	Grand Gedeh
+location	River Gee
+location	Grand Kru
+location	Maryland
+location	Liberia
+# Côte d'Ivoire
+location	Tai National Park
+# Democratic Republic of the Congo / Kongo-Central
+location	Kitona	#6A3F2B-#9E6E52
+location	Moanda	#6A3F2B-#9E6E52
+location	Kuimba	#6A3F2B-#9E6E52
+location	Kangu	#6A3F2B-#9E6E52
+location	Lukula	#6A3F2B-#9E6E52
+location	Tshela	#6A3F2B-#9E6E52
+location	Kizu	#6A3F2B-#9E6E52
+location	Boma Bungu	#6A3F2B-#9E6E52
+location	Vaku	#6A3F2B-#9E6E52
+location	Boma	#6A3F2B-#9E6E52
+location	Kinkonzi	#6A3F2B-#9E6E52
+location	Seke-Banza	#6A3F2B-#9E6E52
+location	Nzanza	#6A3F2B-#9E6E52
+location	Matadi	#6A3F2B-#9E6E52
+location	Inga	#6A3F2B-#9E6E52
+location	Kibunzi	#6A3F2B-#9E6E52
+location	Nsona-Mpangu	#6A3F2B-#9E6E52
+location	Luozi	#6A3F2B-#9E6E52
+location	Mangembo	#6A3F2B-#9E6E52
+location	Kimpese	#6A3F2B-#9E6E52
+location	Kwilu-Ngongo	#6A3F2B-#9E6E52
+location	Gombe-Matadi	#6A3F2B-#9E6E52
+location	Mbanza-Ngungu	#6A3F2B-#9E6E52
+location	Kimpangu	#6A3F2B-#9E6E52
+location	Boko-Kivulu	#6A3F2B-#9E6E52
+location	Sona-Bata	#6A3F2B-#9E6E52
+location	Kisantu	#6A3F2B-#9E6E52
+location	Ngidinga	#6A3F2B-#9E6E52
+location	Nselo	#6A3F2B-#9E6E52
+location	Kimvula	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kinshasa
+location	Mont Ngafula II	#6A3F2B-#9E6E52
+location	Binza Ozone	#6A3F2B-#9E6E52
+location	Binza Meteo	#6A3F2B-#9E6E52
+location	Kintambo	#6A3F2B-#9E6E52
+location	Selembao	#6A3F2B-#9E6E52
+location	Bandalungwa	#6A3F2B-#9E6E52
+location	Kokolo	#6A3F2B-#9E6E52
+location	Bumbu	#6A3F2B-#9E6E52
+location	Gombe	#6A3F2B-#9E6E52
+location	Mont Ngafula I	#6A3F2B-#9E6E52
+location	Ngiri-Ngiri	#6A3F2B-#9E6E52
+location	Lingwala	#6A3F2B-#9E6E52
+location	Police	#6A3F2B-#9E6E52
+location	Kasa-Vubu	#6A3F2B-#9E6E52
+location	Makala	#6A3F2B-#9E6E52
+location	Kinshasa	#6A3F2B-#9E6E52
+location	Kalamu I	#6A3F2B-#9E6E52
+location	Kalamu II	#6A3F2B-#9E6E52
+location	Lemba	#6A3F2B-#9E6E52
+location	Ngaba	#6A3F2B-#9E6E52
+location	Barumbu	#6A3F2B-#9E6E52
+location	Limete	#6A3F2B-#9E6E52
+location	Kisenso	#6A3F2B-#9E6E52
+location	Matete	#6A3F2B-#9E6E52
+location	Kingabwa	#6A3F2B-#9E6E52
+location	Kimbanseke	#6A3F2B-#9E6E52
+location	Ndjili	#6A3F2B-#9E6E52
+location	Masina II	#6A3F2B-#9E6E52
+location	Biyela	#6A3F2B-#9E6E52
+location	Kingasani	#6A3F2B-#9E6E52
+location	Masina I	#6A3F2B-#9E6E52
+location	Kikimi	#6A3F2B-#9E6E52
+location	Nsele	#6A3F2B-#9E6E52
+location	Maluku II	#6A3F2B-#9E6E52
+location	Maluku I	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwango
+location	Popokabaka	#6A3F2B-#9E6E52
+location	Boko	#6A3F2B-#9E6E52
+location	Kasongo Lunda	#6A3F2B-#9E6E52
+location	Kimbau	#6A3F2B-#9E6E52
+location	Wamba Lwadi	#6A3F2B-#9E6E52
+location	Kitenda	#6A3F2B-#9E6E52
+location	Tembo	#6A3F2B-#9E6E52
+location	Kenge	#6A3F2B-#9E6E52
+location	Mwela Lembwa	#6A3F2B-#9E6E52
+location	Panzi	#6A3F2B-#9E6E52
+location	Feshi	#6A3F2B-#9E6E52
+location	Kajiji	#6A3F2B-#9E6E52
+location	Kisanji	#6A3F2B-#9E6E52
+location	Kahemba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwilu
+location	Kikongo	#6A3F2B-#9E6E52
+location	Bandundu	#6A3F2B-#9E6E52
+location	Moanza	#6A3F2B-#9E6E52
+location	Masi-Manimba	#6A3F2B-#9E6E52
+location	Bagata	#6A3F2B-#9E6E52
+location	Yasa-Bonga	#6A3F2B-#9E6E52
+location	Mosango	#6A3F2B-#9E6E52
+location	Vanga	#6A3F2B-#9E6E52
+location	Kingandu	#6A3F2B-#9E6E52
+location	Pay Kongila	#6A3F2B-#9E6E52
+location	Sia	#6A3F2B-#9E6E52
+location	Djuma	#6A3F2B-#9E6E52
+location	Kikwit-Sud	#6A3F2B-#9E6E52
+location	Kikwit-Nord	#6A3F2B-#9E6E52
+location	Bulungu	#6A3F2B-#9E6E52
+location	Lusanga	#6A3F2B-#9E6E52
+location	Mokala	#6A3F2B-#9E6E52
+location	Mungindu	#6A3F2B-#9E6E52
+location	Gungu	#6A3F2B-#9E6E52
+location	Kimputu	#6A3F2B-#9E6E52
+location	Idiofa	#6A3F2B-#9E6E52
+location	Ipamu	#6A3F2B-#9E6E52
+location	Koshibanda	#6A3F2B-#9E6E52
+location	Mukedi	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maï-Ndombe
+location	Bolobo	#6A3F2B-#9E6E52
+location	Yumbi	#6A3F2B-#9E6E52
+location	Kwamouth	#6A3F2B-#9E6E52
+location	Ntandembelo	#6A3F2B-#9E6E52
+location	Mushie	#6A3F2B-#9E6E52
+location	Banjow Moke	#6A3F2B-#9E6E52
+location	Nioki	#6A3F2B-#9E6E52
+location	Bokoro	#6A3F2B-#9E6E52
+location	Inongo	#6A3F2B-#9E6E52
+location	Penjwa	#6A3F2B-#9E6E52
+location	Bosobe	#6A3F2B-#9E6E52
+location	Kiri	#6A3F2B-#9E6E52
+location	Oshwe	#6A3F2B-#9E6E52
+location	Mimia	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Equateur
+location	Lukolela	#6A3F2B-#9E6E52
+location	Irebu	#6A3F2B-#9E6E52
+location	Ntondo	#6A3F2B-#9E6E52
+location	Lilanga Bobangi	#6A3F2B-#9E6E52
+location	Bolenge	#6A3F2B-#9E6E52
+location	Wangata	#6A3F2B-#9E6E52
+location	Bikoro	#6A3F2B-#9E6E52
+location	Mbandaka	#6A3F2B-#9E6E52
+location	Bomongo	#6A3F2B-#9E6E52
+location	Iboko	#6A3F2B-#9E6E52
+location	Ingende	#6A3F2B-#9E6E52
+location	Lolanga Mampoko	#6A3F2B-#9E6E52
+location	Makanza	#6A3F2B-#9E6E52
+location	Bolomba	#6A3F2B-#9E6E52
+location	Lotumbe	#6A3F2B-#9E6E52
+location	Basankusu	#6A3F2B-#9E6E52
+location	Monieka	#6A3F2B-#9E6E52
+location	Djombo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sud-Ubangi
+location	Bokonzi	#6A3F2B-#9E6E52
+location	Zongo	#6A3F2B-#9E6E52
+location	Mawuya	#6A3F2B-#9E6E52
+location	Kungu	#6A3F2B-#9E6E52
+location	Boto	#6A3F2B-#9E6E52
+location	Libenge	#6A3F2B-#9E6E52
+location	Bwamanda	#6A3F2B-#9E6E52
+location	Bangabola	#6A3F2B-#9E6E52
+location	Tandala	#6A3F2B-#9E6E52
+location	Budjala	#6A3F2B-#9E6E52
+location	Bogosenubia	#6A3F2B-#9E6E52
+location	Gemena	#6A3F2B-#9E6E52
+location	Bulu	#6A3F2B-#9E6E52
+location	Bominenge	#6A3F2B-#9E6E52
+location	Mbaya	#6A3F2B-#9E6E52
+location	Ndage	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Nord-Ubangi
+location	Bili (Nord-Ubangi)	#6A3F2B-#9E6E52
+location	Bosobolo	#6A3F2B-#9E6E52
+location	Karawa	#6A3F2B-#9E6E52
+location	Loko	#6A3F2B-#9E6E52
+location	Gbadolite	#6A3F2B-#9E6E52
+location	Mobayi Mbongo	#6A3F2B-#9E6E52
+location	Businga	#6A3F2B-#9E6E52
+location	Wasolo	#6A3F2B-#9E6E52
+location	Abuzi	#6A3F2B-#9E6E52
+location	Yakoma	#6A3F2B-#9E6E52
+location	Wapinda	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Mongala
+location	Boso Mondanda	#6A3F2B-#9E6E52
+location	Binga	#6A3F2B-#9E6E52
+location	Pimu	#6A3F2B-#9E6E52
+location	Boso Manzi	#6A3F2B-#9E6E52
+location	Lisala	#6A3F2B-#9E6E52
+location	Bongandanga	#6A3F2B-#9E6E52
+location	Bosondjo	#6A3F2B-#9E6E52
+location	Yamaluka	#6A3F2B-#9E6E52
+location	Yambuku	#6A3F2B-#9E6E52
+location	Bumba	#6A3F2B-#9E6E52
+location	Yamongili	#6A3F2B-#9E6E52
+location	Lolo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshuapa
+location	Boende	#6A3F2B-#9E6E52
+location	Befale	#6A3F2B-#9E6E52
+location	Monkoto	#6A3F2B-#9E6E52
+location	Wema	#6A3F2B-#9E6E52
+location	Mompono	#6A3F2B-#9E6E52
+location	Bosanga	#6A3F2B-#9E6E52
+location	Bokungu	#6A3F2B-#9E6E52
+location	Lingomo	#6A3F2B-#9E6E52
+location	Yalifafo	#6A3F2B-#9E6E52
+location	Djolu	#6A3F2B-#9E6E52
+location	Mondombe	#6A3F2B-#9E6E52
+location	Ikela	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï
+location	Kitangwa	#6A3F2B-#9E6E52
+location	Nyanga	#6A3F2B-#9E6E52
+location	Banga Lubaka	#6A3F2B-#9E6E52
+location	Tshikapa	#6A3F2B-#9E6E52
+location	Mikope	#6A3F2B-#9E6E52
+location	Ilebo	#6A3F2B-#9E6E52
+location	Kanzala	#6A3F2B-#9E6E52
+location	Kalonda Ouest	#6A3F2B-#9E6E52
+location	Kamonia	#6A3F2B-#9E6E52
+location	Ndjoko-Mpunda	#6A3F2B-#9E6E52
+location	Mushenge	#6A3F2B-#9E6E52
+location	Kamwesha	#6A3F2B-#9E6E52
+location	Dekese	#6A3F2B-#9E6E52
+location	Mutena	#6A3F2B-#9E6E52
+location	Luebo	#6A3F2B-#9E6E52
+location	Mweka	#6A3F2B-#9E6E52
+location	Bulape	#6A3F2B-#9E6E52
+location	Kakenge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Central
+location	Kalomba	#6A3F2B-#9E6E52
+location	Ndekesha	#6A3F2B-#9E6E52
+location	Tshibala	#6A3F2B-#9E6E52
+location	Luambo	#6A3F2B-#9E6E52
+location	Bena Leka	#6A3F2B-#9E6E52
+location	Mikalayi	#6A3F2B-#9E6E52
+location	Bilomba	#6A3F2B-#9E6E52
+location	Demba	#6A3F2B-#9E6E52
+location	Katoka	#6A3F2B-#9E6E52
+location	Bobozo	#6A3F2B-#9E6E52
+location	Ndesha	#6A3F2B-#9E6E52
+location	Kananga	#6A3F2B-#9E6E52
+location	Lukonga	#6A3F2B-#9E6E52
+location	Tshikaji	#6A3F2B-#9E6E52
+location	Luiza	#6A3F2B-#9E6E52
+location	Masuika	#6A3F2B-#9E6E52
+location	Bunkonde	#6A3F2B-#9E6E52
+location	Mutoto	#6A3F2B-#9E6E52
+location	Muetshi	#6A3F2B-#9E6E52
+location	Tshikula	#6A3F2B-#9E6E52
+location	Lubondaie	#6A3F2B-#9E6E52
+location	Bena Tshiadi	#6A3F2B-#9E6E52
+location	Katende	#6A3F2B-#9E6E52
+location	Dibaya	#6A3F2B-#9E6E52
+location	Yangala	#6A3F2B-#9E6E52
+location	Lubunga (Kasaï-Central)	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Oriental
+location	Kabeya Kamuanga	#6A3F2B-#9E6E52
+location	Cilundu	#6A3F2B-#9E6E52
+location	Miabi	#6A3F2B-#9E6E52
+location	Tshishimbi	#6A3F2B-#9E6E52
+location	Mpokolo	#6A3F2B-#9E6E52
+location	Nzaba	#6A3F2B-#9E6E52
+location	Bipemba	#6A3F2B-#9E6E52
+location	Mukumbi	#6A3F2B-#9E6E52
+location	Diulu	#6A3F2B-#9E6E52
+location	Kansele	#6A3F2B-#9E6E52
+location	Lubilanji	#6A3F2B-#9E6E52
+location	Bonzola	#6A3F2B-#9E6E52
+location	Kasansa	#6A3F2B-#9E6E52
+location	Dibindi	#6A3F2B-#9E6E52
+location	Muya	#6A3F2B-#9E6E52
+location	Lukelenge	#6A3F2B-#9E6E52
+location	Tshilenge	#6A3F2B-#9E6E52
+location	Bibanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sankuru
+location	Kole	#6A3F2B-#9E6E52
+location	Tshudi Loto	#6A3F2B-#9E6E52
+location	Bena Dibele	#6A3F2B-#9E6E52
+location	Lusambo	#6A3F2B-#9E6E52
+location	Omendjadi	#6A3F2B-#9E6E52
+location	Ototo	#6A3F2B-#9E6E52
+location	Vanga Kete	#6A3F2B-#9E6E52
+location	Lodja	#6A3F2B-#9E6E52
+location	Lomela	#6A3F2B-#9E6E52
+location	Pania Mutombo	#6A3F2B-#9E6E52
+location	Djalo Djeka	#6A3F2B-#9E6E52
+location	Minga	#6A3F2B-#9E6E52
+location	Dikungu	#6A3F2B-#9E6E52
+location	Tshumbe	#6A3F2B-#9E6E52
+location	Wembo Nyama	#6A3F2B-#9E6E52
+location	Katako Kombe	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lomami
+location	Kamiji	#6A3F2B-#9E6E52
+location	Wikong	#6A3F2B-#9E6E52
+location	Mwene Ditu	#6A3F2B-#9E6E52
+location	Makota	#6A3F2B-#9E6E52
+location	Kalenda	#6A3F2B-#9E6E52
+location	Kanda Kanda	#6A3F2B-#9E6E52
+location	Luputa	#6A3F2B-#9E6E52
+location	Mulumba	#6A3F2B-#9E6E52
+location	Ngandajika	#6A3F2B-#9E6E52
+location	Kalambayi Kabanga	#6A3F2B-#9E6E52
+location	Kabinda	#6A3F2B-#9E6E52
+location	Ludimbi Lukula	#6A3F2B-#9E6E52
+location	Tshofa	#6A3F2B-#9E6E52
+location	Kalonda Est	#6A3F2B-#9E6E52
+location	Kamana	#6A3F2B-#9E6E52
+location	Lubao	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lualaba
+location	Kapanga	#6A3F2B-#9E6E52
+location	Sandoa	#6A3F2B-#9E6E52
+location	Dilolo	#6A3F2B-#9E6E52
+location	Kalamba	#6A3F2B-#9E6E52
+location	Kasaji	#6A3F2B-#9E6E52
+location	Kafakumba	#6A3F2B-#9E6E52
+location	Mutshatsha	#6A3F2B-#9E6E52
+location	Dilala	#6A3F2B-#9E6E52
+location	Kanzenze	#6A3F2B-#9E6E52
+location	Lualaba	#6A3F2B-#9E6E52
+location	Lubudi	#6A3F2B-#9E6E52
+location	Fungurume	#6A3F2B-#9E6E52
+location	Bunkeya	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Lomami
+location	Kaniama	#6A3F2B-#9E6E52
+location	Baka	#6A3F2B-#9E6E52
+location	Kinda	#6A3F2B-#9E6E52
+location	Kayamba	#6A3F2B-#9E6E52
+location	Songa	#6A3F2B-#9E6E52
+location	Kamina	#6A3F2B-#9E6E52
+location	Kabongo	#6A3F2B-#9E6E52
+location	Kitenge	#6A3F2B-#9E6E52
+location	Bukama	#6A3F2B-#9E6E52
+location	Kabondo Dianda	#6A3F2B-#9E6E52
+location	Butumba	#6A3F2B-#9E6E52
+location	Kinkondja	#6A3F2B-#9E6E52
+location	Malemba	#6A3F2B-#9E6E52
+location	Lwamba	#6A3F2B-#9E6E52
+location	Mulongo	#6A3F2B-#9E6E52
+location	Mukanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Katanga
+location	Manika	#6A3F2B-#9E6E52
+location	Kilela Balanda	#6A3F2B-#9E6E52
+location	Panda	#6A3F2B-#9E6E52
+location	Likasi	#6A3F2B-#9E6E52
+location	Kambove	#6A3F2B-#9E6E52
+location	Mufunga Sampwe	#6A3F2B-#9E6E52
+location	Kapolowe	#6A3F2B-#9E6E52
+location	Kikula	#6A3F2B-#9E6E52
+location	Mitwaba	#6A3F2B-#9E6E52
+location	Kisanga	#6A3F2B-#9E6E52
+location	Kipushi	#6A3F2B-#9E6E52
+location	Katuba	#6A3F2B-#9E6E52
+location	Lubumbashi	#6A3F2B-#9E6E52
+location	Kamalondo	#6A3F2B-#9E6E52
+location	Kowe	#6A3F2B-#9E6E52
+location	Kenya	#6A3F2B-#9E6E52
+location	Vangu	#6A3F2B-#9E6E52
+location	Mumbunda	#6A3F2B-#9E6E52
+location	Kampemba	#6A3F2B-#9E6E52
+location	Tshamilemba	#6A3F2B-#9E6E52
+location	Lukafu	#6A3F2B-#9E6E52
+location	Rwashi	#6A3F2B-#9E6E52
+location	Kafubu	#6A3F2B-#9E6E52
+location	Kilwa	#6A3F2B-#9E6E52
+location	Kashobwe	#6A3F2B-#9E6E52
+location	Kasenga	#6A3F2B-#9E6E52
+location	Sakania	#6A3F2B-#9E6E52
+location	Pweto	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tanganyika
+location	Kabalo	#6A3F2B-#9E6E52
+location	Ankoro	#6A3F2B-#9E6E52
+location	Kongolo	#6A3F2B-#9E6E52
+location	Manono	#6A3F2B-#9E6E52
+location	Mbulula	#6A3F2B-#9E6E52
+location	Nyunzu	#6A3F2B-#9E6E52
+location	Kiyambi	#6A3F2B-#9E6E52
+location	Nyemba	#6A3F2B-#9E6E52
+location	Kalemie	#6A3F2B-#9E6E52
+location	Kansimba	#6A3F2B-#9E6E52
+location	Moba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Bas-Uele
+location	Monga	#6A3F2B-#9E6E52
+location	Bondo	#6A3F2B-#9E6E52
+location	Likati	#6A3F2B-#9E6E52
+location	Aketi	#6A3F2B-#9E6E52
+location	Bili (Bas-Uele)	#6A3F2B-#9E6E52
+location	Buta	#6A3F2B-#9E6E52
+location	Titule	#6A3F2B-#9E6E52
+location	Ganga	#6A3F2B-#9E6E52
+location	Ango	#6A3F2B-#9E6E52
+location	Poko	#6A3F2B-#9E6E52
+location	Viadana	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshopo
+location	Yahuma	#6A3F2B-#9E6E52
+location	Yalimbongo	#6A3F2B-#9E6E52
+location	Basoko	#6A3F2B-#9E6E52
+location	Yahisuli	#6A3F2B-#9E6E52
+location	Yabaondo	#6A3F2B-#9E6E52
+location	Opala	#6A3F2B-#9E6E52
+location	Isangi	#6A3F2B-#9E6E52
+location	Basali	#6A3F2B-#9E6E52
+location	Yaleko	#6A3F2B-#9E6E52
+location	Yakusu	#6A3F2B-#9E6E52
+location	Bengamisa	#6A3F2B-#9E6E52
+location	Ubundu	#6A3F2B-#9E6E52
+location	Mangobo	#6A3F2B-#9E6E52
+location	Lubunga (Tshopo)	#6A3F2B-#9E6E52
+location	Makiso Kisangani	#6A3F2B-#9E6E52
+location	Tshopo	#6A3F2B-#9E6E52
+location	Kabondo	#6A3F2B-#9E6E52
+location	Lowa	#6A3F2B-#9E6E52
+location	Banalia	#6A3F2B-#9E6E52
+location	Wanierukula	#6A3F2B-#9E6E52
+location	Bafwasende	#6A3F2B-#9E6E52
+location	Opienge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maniema
+location	Tunda	#6A3F2B-#9E6E52
+location	Kibombo	#6A3F2B-#9E6E52
+location	Kailo	#6A3F2B-#9E6E52
+location	Kindu	#6A3F2B-#9E6E52
+location	Alunguli	#6A3F2B-#9E6E52
+location	Ferekeni	#6A3F2B-#9E6E52
+location	Kunda	#6A3F2B-#9E6E52
+location	Samba	#6A3F2B-#9E6E52
+location	Kampene	#6A3F2B-#9E6E52
+location	Obokote	#6A3F2B-#9E6E52
+location	Pangi	#6A3F2B-#9E6E52
+location	Kalima	#6A3F2B-#9E6E52
+location	Kasongo	#6A3F2B-#9E6E52
+location	Lubutu	#6A3F2B-#9E6E52
+location	Punia	#6A3F2B-#9E6E52
+location	Lusangi	#6A3F2B-#9E6E52
+location	Saramabila	#6A3F2B-#9E6E52
+location	Kabambare	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Uele
+location	Isiro	#6B21A8-#A259E0
+location	Pawa	#6B21A8-#A259E0
+location	Doruma	#6B21A8-#A259E0
+location	Boma Mangbetu	#6B21A8-#A259E0
+location	Niangara	#6B21A8-#A259E0
+location	Wamba	#6B21A8-#A259E0
+location	Rungu	#6B21A8-#A259E0
+location	Gombari	#6B21A8-#A259E0
+location	Dungu	#6B21A8-#A259E0
+location	Watsa	#6B21A8-#A259E0
+location	Faradje	#6B21A8-#A259E0
+location	Makoro	#6B21A8-#A259E0
+location	Aba	#6B21A8-#A259E0
+# Democratic Republic of the Congo / Ituri
+location	Nia Nia	rainbow:0.13-0.88
+location	Mambasa	rainbow:0.13-0.88
+location	Mandima	rainbow:0.13-0.88
+location	Lolwa	rainbow:0.13-0.88
+location	Komanda	rainbow:0.13-0.88
+location	Nyankunde	rainbow:0.13-0.88
+location	Boga	rainbow:0.13-0.88
+location	Gety	rainbow:0.13-0.88
+location	Rwampara	rainbow:0.13-0.88
+location	Bunia	rainbow:0.13-0.88
+location	Bahwere	rainbow:0.13-0.88
+location	Lita	rainbow:0.13-0.88
+location	Tchomia	rainbow:0.13-0.88
+location	Kilo	rainbow:0.13-0.88
+location	Mongbwalu	rainbow:0.13-0.88
+location	Bambu	rainbow:0.13-0.88
+location	Damas	rainbow:0.13-0.88
+location	Nizi	rainbow:0.13-0.88
+location	Drodro	rainbow:0.13-0.88
+location	Jiba	rainbow:0.13-0.88
+location	Mangala	rainbow:0.13-0.88
+location	Fataki	rainbow:0.13-0.88
+location	Linga	rainbow:0.13-0.88
+location	Rethy	rainbow:0.13-0.88
+location	Kambala	rainbow:0.13-0.88
+location	Rimba	rainbow:0.13-0.88
+location	Logo	rainbow:0.13-0.88
+location	Mahagi	rainbow:0.13-0.88
+location	Angumu	rainbow:0.13-0.88
+location	Nyarambe	rainbow:0.13-0.88
+location	Biringi	rainbow:0.13-0.88
+location	Aungba	rainbow:0.13-0.88
+location	Aru	rainbow:0.13-0.88
+location	Adja	rainbow:0.13-0.88
+location	Ariwara	rainbow:0.13-0.88
+location	Laybo	rainbow:0.13-0.88
+location	Adi	rainbow:0.13-0.88
+# Democratic Republic of the Congo / Nord-Kivu
+location	Oicha	#AD1F62-#E361A0
+location	Kamango	#AD1F62-#E361A0
+location	Beni	#AD1F62-#E361A0
+location	Mabalako	#AD1F62-#E361A0
+location	Kalunguta	#AD1F62-#E361A0
+location	Manguredjipa	#AD1F62-#E361A0
+location	Mutwanga	#AD1F62-#E361A0
+location	Vuhovi	#AD1F62-#E361A0
+location	Biena	#AD1F62-#E361A0
+location	Butembo	#AD1F62-#E361A0
+location	Katwa	#AD1F62-#E361A0
+location	Musienene	#AD1F62-#E361A0
+location	Kyondo	#AD1F62-#E361A0
+location	Masereka	#AD1F62-#E361A0
+location	Alimbongo	#AD1F62-#E361A0
+location	Lubero	#AD1F62-#E361A0
+location	Kayna	#AD1F62-#E361A0
+location	Pinga	#AD1F62-#E361A0
+location	Binza	#AD1F62-#E361A0
+location	Kibirizi	#AD1F62-#E361A0
+location	Walikale	#AD1F62-#E361A0
+location	Bambo	#AD1F62-#E361A0
+location	Mweso	#AD1F62-#E361A0
+location	Rwanguba	#AD1F62-#E361A0
+location	Birambizo	#AD1F62-#E361A0
+location	Kibua	#AD1F62-#E361A0
+location	Rutshuru	#AD1F62-#E361A0
+location	Masisi	#AD1F62-#E361A0
+location	Nyiragongo	#AD1F62-#E361A0
+location	Kirotshe	#AD1F62-#E361A0
+location	Karisimbi	#AD1F62-#E361A0
+location	Katoyi	#AD1F62-#E361A0
+location	Goma	#AD1F62-#E361A0
+location	Itebero	#AD1F62-#E361A0
+# Democratic Republic of the Congo / Sud-Kivu
+location	Minova	#AD1F62-#E361A0
+location	Idjwi	#AD1F62-#E361A0
+location	Bunyakiri	#AD1F62-#E361A0
+location	Kalehe	#AD1F62-#E361A0
+location	Katana	#AD1F62-#E361A0
+location	Lulingu	#AD1F62-#E361A0
+location	Kalonge	#AD1F62-#E361A0
+location	Miti Murhesa	#AD1F62-#E361A0
+location	Kabare	#AD1F62-#E361A0
+location	Bagira	#AD1F62-#E361A0
+location	Kadutu	#AD1F62-#E361A0
+location	Ibanda	#AD1F62-#E361A0
+location	Kaniola	#AD1F62-#E361A0
+location	Mulungu	#AD1F62-#E361A0
+location	Nyantende	#AD1F62-#E361A0
+location	Walungu	#AD1F62-#E361A0
+location	Nyangezi	#AD1F62-#E361A0
+location	Mubumbano	#AD1F62-#E361A0
+location	Kaziba	#AD1F62-#E361A0
+location	Shabunda	#AD1F62-#E361A0
+location	Mwana	#AD1F62-#E361A0
+location	Lemera	#AD1F62-#E361A0
+location	Mwenga	#AD1F62-#E361A0
+location	Ruzizi	#AD1F62-#E361A0
+location	Kamituga	#AD1F62-#E361A0
+location	Hauts-Plateaux	#AD1F62-#E361A0
+location	Uvira	#AD1F62-#E361A0
+location	Kitutu	#AD1F62-#E361A0
+location	Itombwe	#AD1F62-#E361A0
+location	Kalole	#AD1F62-#E361A0
+location	Nundu	#AD1F62-#E361A0
+location	Minembwe	#AD1F62-#E361A0
+location	Kimbi Lulenge	#AD1F62-#E361A0
+location	Fizi	#AD1F62-#E361A0
+# Uganda / Northern Region
+location	Koboko	#CC1F24-#8F1118
+location	Yumbe	#CC1F24-#8F1118
+location	Maracha	#CC1F24-#8F1118
+location	Terego	#CC1F24-#8F1118
+location	Arua	#CC1F24-#8F1118
+location	Madi-Okollo	#CC1F24-#8F1118
+location	Zombo	#CC1F24-#8F1118
+location	Nebbi	#CC1F24-#8F1118
+location	Pakwach	#CC1F24-#8F1118
+location	Obongi	#CC1F24-#8F1118
+location	Moyo	#CC1F24-#8F1118
+location	Adjumani	#CC1F24-#8F1118
+location	Amuru	#CC1F24-#8F1118
+location	Nwoya	#CC1F24-#8F1118
+location	Gulu	#CC1F24-#8F1118
+location	Omoro	#CC1F24-#8F1118
+location	Lamwo	#CC1F24-#8F1118
+location	Kitgum	#CC1F24-#8F1118
+location	Pader	#CC1F24-#8F1118
+location	Agago	#CC1F24-#8F1118
+location	Oyam	#CC1F24-#8F1118
+location	Apac	#CC1F24-#8F1118
+location	Kwania	#CC1F24-#8F1118
+location	Lira	#CC1F24-#8F1118
+location	Dokolo	#CC1F24-#8F1118
+location	Amolatar	#CC1F24-#8F1118
+location	Alebtong	#CC1F24-#8F1118
+location	Otuke	#CC1F24-#8F1118
+location	Abim	#CC1F24-#8F1118
+location	Karenga	#CC1F24-#8F1118
+location	Kaabong	#CC1F24-#8F1118
+location	Kotido	#CC1F24-#8F1118
+location	Napak	#CC1F24-#8F1118
+location	Moroto	#CC1F24-#8F1118
+location	Nabilatuk	#CC1F24-#8F1118
+location	Nakapiripirit	#CC1F24-#8F1118
+location	Amudat	#CC1F24-#8F1118
+# Uganda / Western Region
+location	Bundibugyo	#CC1F24-#8F1118
+location	Ntoroko	#CC1F24-#8F1118
+location	Buliisa	#CC1F24-#8F1118
+location	Hoima	#CC1F24-#8F1118
+location	Kikuube	#CC1F24-#8F1118
+location	Masindi	#CC1F24-#8F1118
+location	Kiryandongo	#CC1F24-#8F1118
+location	Kagadi	#CC1F24-#8F1118
+location	Kibaale	#CC1F24-#8F1118
+location	Kakumiro	#CC1F24-#8F1118
+location	Kabarole	#CC1F24-#8F1118
+location	Bunyangabu	#CC1F24-#8F1118
+location	Kasese	#CC1F24-#8F1118
+location	Kyenjojo	#CC1F24-#8F1118
+location	Kyegegwa	#CC1F24-#8F1118
+location	Kamwenge	#CC1F24-#8F1118
+location	Kitagwenda	#CC1F24-#8F1118
+location	Rubirizi	#CC1F24-#8F1118
+location	Bushenyi	#CC1F24-#8F1118
+location	Mitooma	#CC1F24-#8F1118
+location	Sheema	#CC1F24-#8F1118
+location	Buhweju	#CC1F24-#8F1118
+location	Mbarara	#CC1F24-#8F1118
+location	Kazo	#CC1F24-#8F1118
+location	Kiruhura	#CC1F24-#8F1118
+location	Isingiro	#CC1F24-#8F1118
+location	Ntungamo	#CC1F24-#8F1118
+location	Rukungiri	#CC1F24-#8F1118
+location	Kanungu	#CC1F24-#8F1118
+location	Kisoro	#CC1F24-#8F1118
+location	Rubanda	#CC1F24-#8F1118
+location	Kabale	#CC1F24-#8F1118
+location	Rukiga	#CC1F24-#8F1118
+# Uganda / Central Region
+location	Kyankwanzi	#CC1F24-#8F1118
+location	Kiboga	#CC1F24-#8F1118
+location	Kasanda	#CC1F24-#8F1118
+location	Kassanda	#CC1F24-#8F1118
+location	Mubende	#CC1F24-#8F1118
+location	Mityana	#CC1F24-#8F1118
+location	Gomba	#CC1F24-#8F1118
+location	Sembabule	#CC1F24-#8F1118
+location	Lyantonde	#CC1F24-#8F1118
+location	Lwengo	#CC1F24-#8F1118
+location	Rakai	#CC1F24-#8F1118
+location	Kyotera	#CC1F24-#8F1118
+location	Bukomansimbi	#CC1F24-#8F1118
+location	Kalungu	#CC1F24-#8F1118
+location	Masaka	#CC1F24-#8F1118
+location	Kalangala	#CC1F24-#8F1118
+location	Butambala	#CC1F24-#8F1118
+location	Mpigi	#CC1F24-#8F1118
+location	Wakiso	#CC1F24-#8F1118
+location	Kampala	#CC1F24-#8F1118
+location	Nakaseke	#CC1F24-#8F1118
+location	Nakasongola	#CC1F24-#8F1118
+location	Luweero	#CC1F24-#8F1118
+location	Luwero	#CC1F24-#8F1118
+location	Mukono	#CC1F24-#8F1118
+location	Buikwe	#CC1F24-#8F1118
+location	Buvuma	#CC1F24-#8F1118
+location	Kayunga	#CC1F24-#8F1118
+# Uganda / Eastern Region
+location	Jinja	#CC1F24-#8F1118
+location	Mayuge	#CC1F24-#8F1118
+location	Bugiri	#CC1F24-#8F1118
+location	Namayingo	#CC1F24-#8F1118
+location	Iganga	#CC1F24-#8F1118
+location	Bugweri	#CC1F24-#8F1118
+location	Luuka	#CC1F24-#8F1118
+location	Kamuli	#CC1F24-#8F1118
+location	Buyende	#CC1F24-#8F1118
+location	Kaliro	#CC1F24-#8F1118
+location	Namutumba	#CC1F24-#8F1118
+location	Kibuku	#CC1F24-#8F1118
+location	Pallisa	#CC1F24-#8F1118
+location	Butebo	#CC1F24-#8F1118
+location	Budaka	#CC1F24-#8F1118
+location	Butaleja	#CC1F24-#8F1118
+location	Tororo	#CC1F24-#8F1118
+location	Busia	#CC1F24-#8F1118
+location	Mbale	#CC1F24-#8F1118
+location	Manafwa	#CC1F24-#8F1118
+location	Namisindwa	#CC1F24-#8F1118
+location	Bududa	#CC1F24-#8F1118
+location	Sironko	#CC1F24-#8F1118
+location	Bulambuli	#CC1F24-#8F1118
+location	Kapchorwa	#CC1F24-#8F1118
+location	Kween	#CC1F24-#8F1118
+location	Bukwo	#CC1F24-#8F1118
+location	Soroti	#CC1F24-#8F1118
+location	Serere	#CC1F24-#8F1118
+location	Ngora	#CC1F24-#8F1118
+location	Kumi	#CC1F24-#8F1118
+location	Bukedea	#CC1F24-#8F1118
+location	Kaberamaido	#CC1F24-#8F1118
+location	Kalaki	#CC1F24-#8F1118
+location	Amuria	#CC1F24-#8F1118
+location	Kapelebyong	#CC1F24-#8F1118
+location	Katakwi	#CC1F24-#8F1118
+
+# Locations / Health Zones (Reconstructed)
+# Democratic Republic of the Congo / Kongo-Central
+location_reconstructed	Kitona	#6A3F2B-#9E6E52
+location_reconstructed	Moanda	#6A3F2B-#9E6E52
+location_reconstructed	Kuimba	#6A3F2B-#9E6E52
+location_reconstructed	Kangu	#6A3F2B-#9E6E52
+location_reconstructed	Lukula	#6A3F2B-#9E6E52
+location_reconstructed	Tshela	#6A3F2B-#9E6E52
+location_reconstructed	Kizu	#6A3F2B-#9E6E52
+location_reconstructed	Boma Bungu	#6A3F2B-#9E6E52
+location_reconstructed	Vaku	#6A3F2B-#9E6E52
+location_reconstructed	Boma	#6A3F2B-#9E6E52
+location_reconstructed	Kinkonzi	#6A3F2B-#9E6E52
+location_reconstructed	Seke-Banza	#6A3F2B-#9E6E52
+location_reconstructed	Nzanza	#6A3F2B-#9E6E52
+location_reconstructed	Matadi	#6A3F2B-#9E6E52
+location_reconstructed	Inga	#6A3F2B-#9E6E52
+location_reconstructed	Kibunzi	#6A3F2B-#9E6E52
+location_reconstructed	Nsona-Mpangu	#6A3F2B-#9E6E52
+location_reconstructed	Luozi	#6A3F2B-#9E6E52
+location_reconstructed	Mangembo	#6A3F2B-#9E6E52
+location_reconstructed	Kimpese	#6A3F2B-#9E6E52
+location_reconstructed	Kwilu-Ngongo	#6A3F2B-#9E6E52
+location_reconstructed	Gombe-Matadi	#6A3F2B-#9E6E52
+location_reconstructed	Mbanza-Ngungu	#6A3F2B-#9E6E52
+location_reconstructed	Kimpangu	#6A3F2B-#9E6E52
+location_reconstructed	Boko-Kivulu	#6A3F2B-#9E6E52
+location_reconstructed	Sona-Bata	#6A3F2B-#9E6E52
+location_reconstructed	Kisantu	#6A3F2B-#9E6E52
+location_reconstructed	Ngidinga	#6A3F2B-#9E6E52
+location_reconstructed	Nselo	#6A3F2B-#9E6E52
+location_reconstructed	Kimvula	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kinshasa
+location_reconstructed	Mont Ngafula II	#6A3F2B-#9E6E52
+location_reconstructed	Binza Ozone	#6A3F2B-#9E6E52
+location_reconstructed	Binza Meteo	#6A3F2B-#9E6E52
+location_reconstructed	Kintambo	#6A3F2B-#9E6E52
+location_reconstructed	Selembao	#6A3F2B-#9E6E52
+location_reconstructed	Bandalungwa	#6A3F2B-#9E6E52
+location_reconstructed	Kokolo	#6A3F2B-#9E6E52
+location_reconstructed	Bumbu	#6A3F2B-#9E6E52
+location_reconstructed	Gombe	#6A3F2B-#9E6E52
+location_reconstructed	Mont Ngafula I	#6A3F2B-#9E6E52
+location_reconstructed	Ngiri-Ngiri	#6A3F2B-#9E6E52
+location_reconstructed	Lingwala	#6A3F2B-#9E6E52
+location_reconstructed	Police	#6A3F2B-#9E6E52
+location_reconstructed	Kasa-Vubu	#6A3F2B-#9E6E52
+location_reconstructed	Makala	#6A3F2B-#9E6E52
+location_reconstructed	Kinshasa	#6A3F2B-#9E6E52
+location_reconstructed	Kalamu I	#6A3F2B-#9E6E52
+location_reconstructed	Kalamu II	#6A3F2B-#9E6E52
+location_reconstructed	Lemba	#6A3F2B-#9E6E52
+location_reconstructed	Ngaba	#6A3F2B-#9E6E52
+location_reconstructed	Barumbu	#6A3F2B-#9E6E52
+location_reconstructed	Limete	#6A3F2B-#9E6E52
+location_reconstructed	Kisenso	#6A3F2B-#9E6E52
+location_reconstructed	Matete	#6A3F2B-#9E6E52
+location_reconstructed	Kingabwa	#6A3F2B-#9E6E52
+location_reconstructed	Kimbanseke	#6A3F2B-#9E6E52
+location_reconstructed	Ndjili	#6A3F2B-#9E6E52
+location_reconstructed	Masina II	#6A3F2B-#9E6E52
+location_reconstructed	Biyela	#6A3F2B-#9E6E52
+location_reconstructed	Kingasani	#6A3F2B-#9E6E52
+location_reconstructed	Masina I	#6A3F2B-#9E6E52
+location_reconstructed	Kikimi	#6A3F2B-#9E6E52
+location_reconstructed	Nsele	#6A3F2B-#9E6E52
+location_reconstructed	Maluku II	#6A3F2B-#9E6E52
+location_reconstructed	Maluku I	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwango
+location_reconstructed	Popokabaka	#6A3F2B-#9E6E52
+location_reconstructed	Boko	#6A3F2B-#9E6E52
+location_reconstructed	Kasongo Lunda	#6A3F2B-#9E6E52
+location_reconstructed	Kimbau	#6A3F2B-#9E6E52
+location_reconstructed	Wamba Lwadi	#6A3F2B-#9E6E52
+location_reconstructed	Kitenda	#6A3F2B-#9E6E52
+location_reconstructed	Tembo	#6A3F2B-#9E6E52
+location_reconstructed	Kenge	#6A3F2B-#9E6E52
+location_reconstructed	Mwela Lembwa	#6A3F2B-#9E6E52
+location_reconstructed	Panzi	#6A3F2B-#9E6E52
+location_reconstructed	Feshi	#6A3F2B-#9E6E52
+location_reconstructed	Kajiji	#6A3F2B-#9E6E52
+location_reconstructed	Kisanji	#6A3F2B-#9E6E52
+location_reconstructed	Kahemba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwilu
+location_reconstructed	Kikongo	#6A3F2B-#9E6E52
+location_reconstructed	Bandundu	#6A3F2B-#9E6E52
+location_reconstructed	Moanza	#6A3F2B-#9E6E52
+location_reconstructed	Masi-Manimba	#6A3F2B-#9E6E52
+location_reconstructed	Bagata	#6A3F2B-#9E6E52
+location_reconstructed	Yasa-Bonga	#6A3F2B-#9E6E52
+location_reconstructed	Mosango	#6A3F2B-#9E6E52
+location_reconstructed	Vanga	#6A3F2B-#9E6E52
+location_reconstructed	Kingandu	#6A3F2B-#9E6E52
+location_reconstructed	Pay Kongila	#6A3F2B-#9E6E52
+location_reconstructed	Sia	#6A3F2B-#9E6E52
+location_reconstructed	Djuma	#6A3F2B-#9E6E52
+location_reconstructed	Kikwit-Sud	#6A3F2B-#9E6E52
+location_reconstructed	Kikwit-Nord	#6A3F2B-#9E6E52
+location_reconstructed	Bulungu	#6A3F2B-#9E6E52
+location_reconstructed	Lusanga	#6A3F2B-#9E6E52
+location_reconstructed	Mokala	#6A3F2B-#9E6E52
+location_reconstructed	Mungindu	#6A3F2B-#9E6E52
+location_reconstructed	Gungu	#6A3F2B-#9E6E52
+location_reconstructed	Kimputu	#6A3F2B-#9E6E52
+location_reconstructed	Idiofa	#6A3F2B-#9E6E52
+location_reconstructed	Ipamu	#6A3F2B-#9E6E52
+location_reconstructed	Koshibanda	#6A3F2B-#9E6E52
+location_reconstructed	Mukedi	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maï-Ndombe
+location_reconstructed	Bolobo	#6A3F2B-#9E6E52
+location_reconstructed	Yumbi	#6A3F2B-#9E6E52
+location_reconstructed	Kwamouth	#6A3F2B-#9E6E52
+location_reconstructed	Ntandembelo	#6A3F2B-#9E6E52
+location_reconstructed	Mushie	#6A3F2B-#9E6E52
+location_reconstructed	Banjow Moke	#6A3F2B-#9E6E52
+location_reconstructed	Nioki	#6A3F2B-#9E6E52
+location_reconstructed	Bokoro	#6A3F2B-#9E6E52
+location_reconstructed	Inongo	#6A3F2B-#9E6E52
+location_reconstructed	Penjwa	#6A3F2B-#9E6E52
+location_reconstructed	Bosobe	#6A3F2B-#9E6E52
+location_reconstructed	Kiri	#6A3F2B-#9E6E52
+location_reconstructed	Oshwe	#6A3F2B-#9E6E52
+location_reconstructed	Mimia	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Equateur
+location_reconstructed	Lukolela	#6A3F2B-#9E6E52
+location_reconstructed	Irebu	#6A3F2B-#9E6E52
+location_reconstructed	Ntondo	#6A3F2B-#9E6E52
+location_reconstructed	Lilanga Bobangi	#6A3F2B-#9E6E52
+location_reconstructed	Bolenge	#6A3F2B-#9E6E52
+location_reconstructed	Wangata	#6A3F2B-#9E6E52
+location_reconstructed	Bikoro	#6A3F2B-#9E6E52
+location_reconstructed	Mbandaka	#6A3F2B-#9E6E52
+location_reconstructed	Bomongo	#6A3F2B-#9E6E52
+location_reconstructed	Iboko	#6A3F2B-#9E6E52
+location_reconstructed	Ingende	#6A3F2B-#9E6E52
+location_reconstructed	Lolanga Mampoko	#6A3F2B-#9E6E52
+location_reconstructed	Makanza	#6A3F2B-#9E6E52
+location_reconstructed	Bolomba	#6A3F2B-#9E6E52
+location_reconstructed	Lotumbe	#6A3F2B-#9E6E52
+location_reconstructed	Basankusu	#6A3F2B-#9E6E52
+location_reconstructed	Monieka	#6A3F2B-#9E6E52
+location_reconstructed	Djombo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sud-Ubangi
+location_reconstructed	Bokonzi	#6A3F2B-#9E6E52
+location_reconstructed	Zongo	#6A3F2B-#9E6E52
+location_reconstructed	Mawuya	#6A3F2B-#9E6E52
+location_reconstructed	Kungu	#6A3F2B-#9E6E52
+location_reconstructed	Boto	#6A3F2B-#9E6E52
+location_reconstructed	Libenge	#6A3F2B-#9E6E52
+location_reconstructed	Bwamanda	#6A3F2B-#9E6E52
+location_reconstructed	Bangabola	#6A3F2B-#9E6E52
+location_reconstructed	Tandala	#6A3F2B-#9E6E52
+location_reconstructed	Budjala	#6A3F2B-#9E6E52
+location_reconstructed	Bogosenubia	#6A3F2B-#9E6E52
+location_reconstructed	Gemena	#6A3F2B-#9E6E52
+location_reconstructed	Bulu	#6A3F2B-#9E6E52
+location_reconstructed	Bominenge	#6A3F2B-#9E6E52
+location_reconstructed	Mbaya	#6A3F2B-#9E6E52
+location_reconstructed	Ndage	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Nord-Ubangi
+location_reconstructed	Bili (Nord-Ubangi)	#6A3F2B-#9E6E52
+location_reconstructed	Bosobolo	#6A3F2B-#9E6E52
+location_reconstructed	Karawa	#6A3F2B-#9E6E52
+location_reconstructed	Loko	#6A3F2B-#9E6E52
+location_reconstructed	Gbadolite	#6A3F2B-#9E6E52
+location_reconstructed	Mobayi Mbongo	#6A3F2B-#9E6E52
+location_reconstructed	Businga	#6A3F2B-#9E6E52
+location_reconstructed	Wasolo	#6A3F2B-#9E6E52
+location_reconstructed	Abuzi	#6A3F2B-#9E6E52
+location_reconstructed	Yakoma	#6A3F2B-#9E6E52
+location_reconstructed	Wapinda	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Mongala
+location_reconstructed	Boso Mondanda	#6A3F2B-#9E6E52
+location_reconstructed	Binga	#6A3F2B-#9E6E52
+location_reconstructed	Pimu	#6A3F2B-#9E6E52
+location_reconstructed	Boso Manzi	#6A3F2B-#9E6E52
+location_reconstructed	Lisala	#6A3F2B-#9E6E52
+location_reconstructed	Bongandanga	#6A3F2B-#9E6E52
+location_reconstructed	Bosondjo	#6A3F2B-#9E6E52
+location_reconstructed	Yamaluka	#6A3F2B-#9E6E52
+location_reconstructed	Yambuku	#6A3F2B-#9E6E52
+location_reconstructed	Bumba	#6A3F2B-#9E6E52
+location_reconstructed	Yamongili	#6A3F2B-#9E6E52
+location_reconstructed	Lolo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshuapa
+location_reconstructed	Boende	#6A3F2B-#9E6E52
+location_reconstructed	Befale	#6A3F2B-#9E6E52
+location_reconstructed	Monkoto	#6A3F2B-#9E6E52
+location_reconstructed	Wema	#6A3F2B-#9E6E52
+location_reconstructed	Mompono	#6A3F2B-#9E6E52
+location_reconstructed	Bosanga	#6A3F2B-#9E6E52
+location_reconstructed	Bokungu	#6A3F2B-#9E6E52
+location_reconstructed	Lingomo	#6A3F2B-#9E6E52
+location_reconstructed	Yalifafo	#6A3F2B-#9E6E52
+location_reconstructed	Djolu	#6A3F2B-#9E6E52
+location_reconstructed	Mondombe	#6A3F2B-#9E6E52
+location_reconstructed	Ikela	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï
+location_reconstructed	Kitangwa	#6A3F2B-#9E6E52
+location_reconstructed	Nyanga	#6A3F2B-#9E6E52
+location_reconstructed	Banga Lubaka	#6A3F2B-#9E6E52
+location_reconstructed	Tshikapa	#6A3F2B-#9E6E52
+location_reconstructed	Mikope	#6A3F2B-#9E6E52
+location_reconstructed	Ilebo	#6A3F2B-#9E6E52
+location_reconstructed	Kanzala	#6A3F2B-#9E6E52
+location_reconstructed	Kalonda Ouest	#6A3F2B-#9E6E52
+location_reconstructed	Kamonia	#6A3F2B-#9E6E52
+location_reconstructed	Ndjoko-Mpunda	#6A3F2B-#9E6E52
+location_reconstructed	Mushenge	#6A3F2B-#9E6E52
+location_reconstructed	Kamwesha	#6A3F2B-#9E6E52
+location_reconstructed	Dekese	#6A3F2B-#9E6E52
+location_reconstructed	Mutena	#6A3F2B-#9E6E52
+location_reconstructed	Luebo	#6A3F2B-#9E6E52
+location_reconstructed	Mweka	#6A3F2B-#9E6E52
+location_reconstructed	Bulape	#6A3F2B-#9E6E52
+location_reconstructed	Kakenge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Central
+location_reconstructed	Kalomba	#6A3F2B-#9E6E52
+location_reconstructed	Ndekesha	#6A3F2B-#9E6E52
+location_reconstructed	Tshibala	#6A3F2B-#9E6E52
+location_reconstructed	Luambo	#6A3F2B-#9E6E52
+location_reconstructed	Bena Leka	#6A3F2B-#9E6E52
+location_reconstructed	Mikalayi	#6A3F2B-#9E6E52
+location_reconstructed	Bilomba	#6A3F2B-#9E6E52
+location_reconstructed	Demba	#6A3F2B-#9E6E52
+location_reconstructed	Katoka	#6A3F2B-#9E6E52
+location_reconstructed	Bobozo	#6A3F2B-#9E6E52
+location_reconstructed	Ndesha	#6A3F2B-#9E6E52
+location_reconstructed	Kananga	#6A3F2B-#9E6E52
+location_reconstructed	Lukonga	#6A3F2B-#9E6E52
+location_reconstructed	Tshikaji	#6A3F2B-#9E6E52
+location_reconstructed	Luiza	#6A3F2B-#9E6E52
+location_reconstructed	Masuika	#6A3F2B-#9E6E52
+location_reconstructed	Bunkonde	#6A3F2B-#9E6E52
+location_reconstructed	Mutoto	#6A3F2B-#9E6E52
+location_reconstructed	Muetshi	#6A3F2B-#9E6E52
+location_reconstructed	Tshikula	#6A3F2B-#9E6E52
+location_reconstructed	Lubondaie	#6A3F2B-#9E6E52
+location_reconstructed	Bena Tshiadi	#6A3F2B-#9E6E52
+location_reconstructed	Katende	#6A3F2B-#9E6E52
+location_reconstructed	Dibaya	#6A3F2B-#9E6E52
+location_reconstructed	Yangala	#6A3F2B-#9E6E52
+location_reconstructed	Lubunga (Kasaï-Central)	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Oriental
+location_reconstructed	Kabeya Kamuanga	#6A3F2B-#9E6E52
+location_reconstructed	Cilundu	#6A3F2B-#9E6E52
+location_reconstructed	Miabi	#6A3F2B-#9E6E52
+location_reconstructed	Tshishimbi	#6A3F2B-#9E6E52
+location_reconstructed	Mpokolo	#6A3F2B-#9E6E52
+location_reconstructed	Nzaba	#6A3F2B-#9E6E52
+location_reconstructed	Bipemba	#6A3F2B-#9E6E52
+location_reconstructed	Mukumbi	#6A3F2B-#9E6E52
+location_reconstructed	Diulu	#6A3F2B-#9E6E52
+location_reconstructed	Kansele	#6A3F2B-#9E6E52
+location_reconstructed	Lubilanji	#6A3F2B-#9E6E52
+location_reconstructed	Bonzola	#6A3F2B-#9E6E52
+location_reconstructed	Kasansa	#6A3F2B-#9E6E52
+location_reconstructed	Dibindi	#6A3F2B-#9E6E52
+location_reconstructed	Muya	#6A3F2B-#9E6E52
+location_reconstructed	Lukelenge	#6A3F2B-#9E6E52
+location_reconstructed	Tshilenge	#6A3F2B-#9E6E52
+location_reconstructed	Bibanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sankuru
+location_reconstructed	Kole	#6A3F2B-#9E6E52
+location_reconstructed	Tshudi Loto	#6A3F2B-#9E6E52
+location_reconstructed	Bena Dibele	#6A3F2B-#9E6E52
+location_reconstructed	Lusambo	#6A3F2B-#9E6E52
+location_reconstructed	Omendjadi	#6A3F2B-#9E6E52
+location_reconstructed	Ototo	#6A3F2B-#9E6E52
+location_reconstructed	Vanga Kete	#6A3F2B-#9E6E52
+location_reconstructed	Lodja	#6A3F2B-#9E6E52
+location_reconstructed	Lomela	#6A3F2B-#9E6E52
+location_reconstructed	Pania Mutombo	#6A3F2B-#9E6E52
+location_reconstructed	Djalo Djeka	#6A3F2B-#9E6E52
+location_reconstructed	Minga	#6A3F2B-#9E6E52
+location_reconstructed	Dikungu	#6A3F2B-#9E6E52
+location_reconstructed	Tshumbe	#6A3F2B-#9E6E52
+location_reconstructed	Wembo Nyama	#6A3F2B-#9E6E52
+location_reconstructed	Katako Kombe	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lomami
+location_reconstructed	Kamiji	#6A3F2B-#9E6E52
+location_reconstructed	Wikong	#6A3F2B-#9E6E52
+location_reconstructed	Mwene Ditu	#6A3F2B-#9E6E52
+location_reconstructed	Makota	#6A3F2B-#9E6E52
+location_reconstructed	Kalenda	#6A3F2B-#9E6E52
+location_reconstructed	Kanda Kanda	#6A3F2B-#9E6E52
+location_reconstructed	Luputa	#6A3F2B-#9E6E52
+location_reconstructed	Mulumba	#6A3F2B-#9E6E52
+location_reconstructed	Ngandajika	#6A3F2B-#9E6E52
+location_reconstructed	Kalambayi Kabanga	#6A3F2B-#9E6E52
+location_reconstructed	Kabinda	#6A3F2B-#9E6E52
+location_reconstructed	Ludimbi Lukula	#6A3F2B-#9E6E52
+location_reconstructed	Tshofa	#6A3F2B-#9E6E52
+location_reconstructed	Kalonda Est	#6A3F2B-#9E6E52
+location_reconstructed	Kamana	#6A3F2B-#9E6E52
+location_reconstructed	Lubao	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lualaba
+location_reconstructed	Kapanga	#6A3F2B-#9E6E52
+location_reconstructed	Sandoa	#6A3F2B-#9E6E52
+location_reconstructed	Dilolo	#6A3F2B-#9E6E52
+location_reconstructed	Kalamba	#6A3F2B-#9E6E52
+location_reconstructed	Kasaji	#6A3F2B-#9E6E52
+location_reconstructed	Kafakumba	#6A3F2B-#9E6E52
+location_reconstructed	Mutshatsha	#6A3F2B-#9E6E52
+location_reconstructed	Dilala	#6A3F2B-#9E6E52
+location_reconstructed	Kanzenze	#6A3F2B-#9E6E52
+location_reconstructed	Lualaba	#6A3F2B-#9E6E52
+location_reconstructed	Lubudi	#6A3F2B-#9E6E52
+location_reconstructed	Fungurume	#6A3F2B-#9E6E52
+location_reconstructed	Bunkeya	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Lomami
+location_reconstructed	Kaniama	#6A3F2B-#9E6E52
+location_reconstructed	Baka	#6A3F2B-#9E6E52
+location_reconstructed	Kinda	#6A3F2B-#9E6E52
+location_reconstructed	Kayamba	#6A3F2B-#9E6E52
+location_reconstructed	Songa	#6A3F2B-#9E6E52
+location_reconstructed	Kamina	#6A3F2B-#9E6E52
+location_reconstructed	Kabongo	#6A3F2B-#9E6E52
+location_reconstructed	Kitenge	#6A3F2B-#9E6E52
+location_reconstructed	Bukama	#6A3F2B-#9E6E52
+location_reconstructed	Kabondo Dianda	#6A3F2B-#9E6E52
+location_reconstructed	Butumba	#6A3F2B-#9E6E52
+location_reconstructed	Kinkondja	#6A3F2B-#9E6E52
+location_reconstructed	Malemba	#6A3F2B-#9E6E52
+location_reconstructed	Lwamba	#6A3F2B-#9E6E52
+location_reconstructed	Mulongo	#6A3F2B-#9E6E52
+location_reconstructed	Mukanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Katanga
+location_reconstructed	Manika	#6A3F2B-#9E6E52
+location_reconstructed	Kilela Balanda	#6A3F2B-#9E6E52
+location_reconstructed	Panda	#6A3F2B-#9E6E52
+location_reconstructed	Likasi	#6A3F2B-#9E6E52
+location_reconstructed	Kambove	#6A3F2B-#9E6E52
+location_reconstructed	Mufunga Sampwe	#6A3F2B-#9E6E52
+location_reconstructed	Kapolowe	#6A3F2B-#9E6E52
+location_reconstructed	Kikula	#6A3F2B-#9E6E52
+location_reconstructed	Mitwaba	#6A3F2B-#9E6E52
+location_reconstructed	Kisanga	#6A3F2B-#9E6E52
+location_reconstructed	Kipushi	#6A3F2B-#9E6E52
+location_reconstructed	Katuba	#6A3F2B-#9E6E52
+location_reconstructed	Lubumbashi	#6A3F2B-#9E6E52
+location_reconstructed	Kamalondo	#6A3F2B-#9E6E52
+location_reconstructed	Kowe	#6A3F2B-#9E6E52
+location_reconstructed	Kenya	#6A3F2B-#9E6E52
+location_reconstructed	Vangu	#6A3F2B-#9E6E52
+location_reconstructed	Mumbunda	#6A3F2B-#9E6E52
+location_reconstructed	Kampemba	#6A3F2B-#9E6E52
+location_reconstructed	Tshamilemba	#6A3F2B-#9E6E52
+location_reconstructed	Lukafu	#6A3F2B-#9E6E52
+location_reconstructed	Rwashi	#6A3F2B-#9E6E52
+location_reconstructed	Kafubu	#6A3F2B-#9E6E52
+location_reconstructed	Kilwa	#6A3F2B-#9E6E52
+location_reconstructed	Kashobwe	#6A3F2B-#9E6E52
+location_reconstructed	Kasenga	#6A3F2B-#9E6E52
+location_reconstructed	Sakania	#6A3F2B-#9E6E52
+location_reconstructed	Pweto	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tanganyika
+location_reconstructed	Kabalo	#6A3F2B-#9E6E52
+location_reconstructed	Ankoro	#6A3F2B-#9E6E52
+location_reconstructed	Kongolo	#6A3F2B-#9E6E52
+location_reconstructed	Manono	#6A3F2B-#9E6E52
+location_reconstructed	Mbulula	#6A3F2B-#9E6E52
+location_reconstructed	Nyunzu	#6A3F2B-#9E6E52
+location_reconstructed	Kiyambi	#6A3F2B-#9E6E52
+location_reconstructed	Nyemba	#6A3F2B-#9E6E52
+location_reconstructed	Kalemie	#6A3F2B-#9E6E52
+location_reconstructed	Kansimba	#6A3F2B-#9E6E52
+location_reconstructed	Moba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Bas-Uele
+location_reconstructed	Monga	#6A3F2B-#9E6E52
+location_reconstructed	Bondo	#6A3F2B-#9E6E52
+location_reconstructed	Likati	#6A3F2B-#9E6E52
+location_reconstructed	Aketi	#6A3F2B-#9E6E52
+location_reconstructed	Bili (Bas-Uele)	#6A3F2B-#9E6E52
+location_reconstructed	Buta	#6A3F2B-#9E6E52
+location_reconstructed	Titule	#6A3F2B-#9E6E52
+location_reconstructed	Ganga	#6A3F2B-#9E6E52
+location_reconstructed	Ango	#6A3F2B-#9E6E52
+location_reconstructed	Poko	#6A3F2B-#9E6E52
+location_reconstructed	Viadana	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshopo
+location_reconstructed	Yahuma	#6A3F2B-#9E6E52
+location_reconstructed	Yalimbongo	#6A3F2B-#9E6E52
+location_reconstructed	Basoko	#6A3F2B-#9E6E52
+location_reconstructed	Yahisuli	#6A3F2B-#9E6E52
+location_reconstructed	Yabaondo	#6A3F2B-#9E6E52
+location_reconstructed	Opala	#6A3F2B-#9E6E52
+location_reconstructed	Isangi	#6A3F2B-#9E6E52
+location_reconstructed	Basali	#6A3F2B-#9E6E52
+location_reconstructed	Yaleko	#6A3F2B-#9E6E52
+location_reconstructed	Yakusu	#6A3F2B-#9E6E52
+location_reconstructed	Bengamisa	#6A3F2B-#9E6E52
+location_reconstructed	Ubundu	#6A3F2B-#9E6E52
+location_reconstructed	Mangobo	#6A3F2B-#9E6E52
+location_reconstructed	Lubunga (Tshopo)	#6A3F2B-#9E6E52
+location_reconstructed	Makiso Kisangani	#6A3F2B-#9E6E52
+location_reconstructed	Tshopo	#6A3F2B-#9E6E52
+location_reconstructed	Kabondo	#6A3F2B-#9E6E52
+location_reconstructed	Lowa	#6A3F2B-#9E6E52
+location_reconstructed	Banalia	#6A3F2B-#9E6E52
+location_reconstructed	Wanierukula	#6A3F2B-#9E6E52
+location_reconstructed	Bafwasende	#6A3F2B-#9E6E52
+location_reconstructed	Opienge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maniema
+location_reconstructed	Tunda	#6A3F2B-#9E6E52
+location_reconstructed	Kibombo	#6A3F2B-#9E6E52
+location_reconstructed	Kailo	#6A3F2B-#9E6E52
+location_reconstructed	Kindu	#6A3F2B-#9E6E52
+location_reconstructed	Alunguli	#6A3F2B-#9E6E52
+location_reconstructed	Ferekeni	#6A3F2B-#9E6E52
+location_reconstructed	Kunda	#6A3F2B-#9E6E52
+location_reconstructed	Samba	#6A3F2B-#9E6E52
+location_reconstructed	Kampene	#6A3F2B-#9E6E52
+location_reconstructed	Obokote	#6A3F2B-#9E6E52
+location_reconstructed	Pangi	#6A3F2B-#9E6E52
+location_reconstructed	Kalima	#6A3F2B-#9E6E52
+location_reconstructed	Kasongo	#6A3F2B-#9E6E52
+location_reconstructed	Lubutu	#6A3F2B-#9E6E52
+location_reconstructed	Punia	#6A3F2B-#9E6E52
+location_reconstructed	Lusangi	#6A3F2B-#9E6E52
+location_reconstructed	Saramabila	#6A3F2B-#9E6E52
+location_reconstructed	Kabambare	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Uele
+location_reconstructed	Isiro	#6B21A8-#A259E0
+location_reconstructed	Pawa	#6B21A8-#A259E0
+location_reconstructed	Doruma	#6B21A8-#A259E0
+location_reconstructed	Boma Mangbetu	#6B21A8-#A259E0
+location_reconstructed	Niangara	#6B21A8-#A259E0
+location_reconstructed	Wamba	#6B21A8-#A259E0
+location_reconstructed	Rungu	#6B21A8-#A259E0
+location_reconstructed	Gombari	#6B21A8-#A259E0
+location_reconstructed	Dungu	#6B21A8-#A259E0
+location_reconstructed	Watsa	#6B21A8-#A259E0
+location_reconstructed	Faradje	#6B21A8-#A259E0
+location_reconstructed	Makoro	#6B21A8-#A259E0
+location_reconstructed	Aba	#6B21A8-#A259E0
+# Democratic Republic of the Congo / Ituri
+location_reconstructed	Nia Nia	rainbow:0.13-0.88
+location_reconstructed	Mambasa	rainbow:0.13-0.88
+location_reconstructed	Mandima	rainbow:0.13-0.88
+location_reconstructed	Lolwa	rainbow:0.13-0.88
+location_reconstructed	Komanda	rainbow:0.13-0.88
+location_reconstructed	Nyankunde	rainbow:0.13-0.88
+location_reconstructed	Boga	rainbow:0.13-0.88
+location_reconstructed	Gety	rainbow:0.13-0.88
+location_reconstructed	Rwampara	rainbow:0.13-0.88
+location_reconstructed	Bunia	rainbow:0.13-0.88
+location_reconstructed	Bahwere	rainbow:0.13-0.88
+location_reconstructed	Lita	rainbow:0.13-0.88
+location_reconstructed	Tchomia	rainbow:0.13-0.88
+location_reconstructed	Kilo	rainbow:0.13-0.88
+location_reconstructed	Mongbwalu	rainbow:0.13-0.88
+location_reconstructed	Bambu	rainbow:0.13-0.88
+location_reconstructed	Damas	rainbow:0.13-0.88
+location_reconstructed	Nizi	rainbow:0.13-0.88
+location_reconstructed	Drodro	rainbow:0.13-0.88
+location_reconstructed	Jiba	rainbow:0.13-0.88
+location_reconstructed	Mangala	rainbow:0.13-0.88
+location_reconstructed	Fataki	rainbow:0.13-0.88
+location_reconstructed	Linga	rainbow:0.13-0.88
+location_reconstructed	Rethy	rainbow:0.13-0.88
+location_reconstructed	Kambala	rainbow:0.13-0.88
+location_reconstructed	Rimba	rainbow:0.13-0.88
+location_reconstructed	Logo	rainbow:0.13-0.88
+location_reconstructed	Mahagi	rainbow:0.13-0.88
+location_reconstructed	Angumu	rainbow:0.13-0.88
+location_reconstructed	Nyarambe	rainbow:0.13-0.88
+location_reconstructed	Biringi	rainbow:0.13-0.88
+location_reconstructed	Aungba	rainbow:0.13-0.88
+location_reconstructed	Aru	rainbow:0.13-0.88
+location_reconstructed	Adja	rainbow:0.13-0.88
+location_reconstructed	Ariwara	rainbow:0.13-0.88
+location_reconstructed	Laybo	rainbow:0.13-0.88
+location_reconstructed	Adi	rainbow:0.13-0.88
+# Democratic Republic of the Congo / Nord-Kivu
+location_reconstructed	Oicha	#AD1F62-#E361A0
+location_reconstructed	Kamango	#AD1F62-#E361A0
+location_reconstructed	Beni	#AD1F62-#E361A0
+location_reconstructed	Mabalako	#AD1F62-#E361A0
+location_reconstructed	Kalunguta	#AD1F62-#E361A0
+location_reconstructed	Manguredjipa	#AD1F62-#E361A0
+location_reconstructed	Mutwanga	#AD1F62-#E361A0
+location_reconstructed	Vuhovi	#AD1F62-#E361A0
+location_reconstructed	Biena	#AD1F62-#E361A0
+location_reconstructed	Butembo	#AD1F62-#E361A0
+location_reconstructed	Katwa	#AD1F62-#E361A0
+location_reconstructed	Musienene	#AD1F62-#E361A0
+location_reconstructed	Kyondo	#AD1F62-#E361A0
+location_reconstructed	Masereka	#AD1F62-#E361A0
+location_reconstructed	Alimbongo	#AD1F62-#E361A0
+location_reconstructed	Lubero	#AD1F62-#E361A0
+location_reconstructed	Kayna	#AD1F62-#E361A0
+location_reconstructed	Pinga	#AD1F62-#E361A0
+location_reconstructed	Binza	#AD1F62-#E361A0
+location_reconstructed	Kibirizi	#AD1F62-#E361A0
+location_reconstructed	Walikale	#AD1F62-#E361A0
+location_reconstructed	Bambo	#AD1F62-#E361A0
+location_reconstructed	Mweso	#AD1F62-#E361A0
+location_reconstructed	Rwanguba	#AD1F62-#E361A0
+location_reconstructed	Birambizo	#AD1F62-#E361A0
+location_reconstructed	Kibua	#AD1F62-#E361A0
+location_reconstructed	Rutshuru	#AD1F62-#E361A0
+location_reconstructed	Masisi	#AD1F62-#E361A0
+location_reconstructed	Nyiragongo	#AD1F62-#E361A0
+location_reconstructed	Kirotshe	#AD1F62-#E361A0
+location_reconstructed	Karisimbi	#AD1F62-#E361A0
+location_reconstructed	Katoyi	#AD1F62-#E361A0
+location_reconstructed	Goma	#AD1F62-#E361A0
+location_reconstructed	Itebero	#AD1F62-#E361A0
+# Democratic Republic of the Congo / Sud-Kivu
+location_reconstructed	Minova	#AD1F62-#E361A0
+location_reconstructed	Idjwi	#AD1F62-#E361A0
+location_reconstructed	Bunyakiri	#AD1F62-#E361A0
+location_reconstructed	Kalehe	#AD1F62-#E361A0
+location_reconstructed	Katana	#AD1F62-#E361A0
+location_reconstructed	Lulingu	#AD1F62-#E361A0
+location_reconstructed	Kalonge	#AD1F62-#E361A0
+location_reconstructed	Miti Murhesa	#AD1F62-#E361A0
+location_reconstructed	Kabare	#AD1F62-#E361A0
+location_reconstructed	Bagira	#AD1F62-#E361A0
+location_reconstructed	Kadutu	#AD1F62-#E361A0
+location_reconstructed	Ibanda	#AD1F62-#E361A0
+location_reconstructed	Kaniola	#AD1F62-#E361A0
+location_reconstructed	Mulungu	#AD1F62-#E361A0
+location_reconstructed	Nyantende	#AD1F62-#E361A0
+location_reconstructed	Walungu	#AD1F62-#E361A0
+location_reconstructed	Nyangezi	#AD1F62-#E361A0
+location_reconstructed	Mubumbano	#AD1F62-#E361A0
+location_reconstructed	Kaziba	#AD1F62-#E361A0
+location_reconstructed	Shabunda	#AD1F62-#E361A0
+location_reconstructed	Mwana	#AD1F62-#E361A0
+location_reconstructed	Lemera	#AD1F62-#E361A0
+location_reconstructed	Mwenga	#AD1F62-#E361A0
+location_reconstructed	Ruzizi	#AD1F62-#E361A0
+location_reconstructed	Kamituga	#AD1F62-#E361A0
+location_reconstructed	Hauts-Plateaux	#AD1F62-#E361A0
+location_reconstructed	Uvira	#AD1F62-#E361A0
+location_reconstructed	Kitutu	#AD1F62-#E361A0
+location_reconstructed	Itombwe	#AD1F62-#E361A0
+location_reconstructed	Kalole	#AD1F62-#E361A0
+location_reconstructed	Nundu	#AD1F62-#E361A0
+location_reconstructed	Minembwe	#AD1F62-#E361A0
+location_reconstructed	Kimbi Lulenge	#AD1F62-#E361A0
+location_reconstructed	Fizi	#AD1F62-#E361A0
+# Uganda / Northern Region
+location_reconstructed	Koboko	#CC1F24-#8F1118
+location_reconstructed	Yumbe	#CC1F24-#8F1118
+location_reconstructed	Maracha	#CC1F24-#8F1118
+location_reconstructed	Terego	#CC1F24-#8F1118
+location_reconstructed	Arua	#CC1F24-#8F1118
+location_reconstructed	Madi-Okollo	#CC1F24-#8F1118
+location_reconstructed	Zombo	#CC1F24-#8F1118
+location_reconstructed	Nebbi	#CC1F24-#8F1118
+location_reconstructed	Pakwach	#CC1F24-#8F1118
+location_reconstructed	Obongi	#CC1F24-#8F1118
+location_reconstructed	Moyo	#CC1F24-#8F1118
+location_reconstructed	Adjumani	#CC1F24-#8F1118
+location_reconstructed	Amuru	#CC1F24-#8F1118
+location_reconstructed	Nwoya	#CC1F24-#8F1118
+location_reconstructed	Gulu	#CC1F24-#8F1118
+location_reconstructed	Omoro	#CC1F24-#8F1118
+location_reconstructed	Lamwo	#CC1F24-#8F1118
+location_reconstructed	Kitgum	#CC1F24-#8F1118
+location_reconstructed	Pader	#CC1F24-#8F1118
+location_reconstructed	Agago	#CC1F24-#8F1118
+location_reconstructed	Oyam	#CC1F24-#8F1118
+location_reconstructed	Apac	#CC1F24-#8F1118
+location_reconstructed	Kwania	#CC1F24-#8F1118
+location_reconstructed	Lira	#CC1F24-#8F1118
+location_reconstructed	Dokolo	#CC1F24-#8F1118
+location_reconstructed	Amolatar	#CC1F24-#8F1118
+location_reconstructed	Alebtong	#CC1F24-#8F1118
+location_reconstructed	Otuke	#CC1F24-#8F1118
+location_reconstructed	Abim	#CC1F24-#8F1118
+location_reconstructed	Karenga	#CC1F24-#8F1118
+location_reconstructed	Kaabong	#CC1F24-#8F1118
+location_reconstructed	Kotido	#CC1F24-#8F1118
+location_reconstructed	Napak	#CC1F24-#8F1118
+location_reconstructed	Moroto	#CC1F24-#8F1118
+location_reconstructed	Nabilatuk	#CC1F24-#8F1118
+location_reconstructed	Nakapiripirit	#CC1F24-#8F1118
+location_reconstructed	Amudat	#CC1F24-#8F1118
+# Uganda / Western Region
+location_reconstructed	Bundibugyo	#CC1F24-#8F1118
+location_reconstructed	Ntoroko	#CC1F24-#8F1118
+location_reconstructed	Buliisa	#CC1F24-#8F1118
+location_reconstructed	Hoima	#CC1F24-#8F1118
+location_reconstructed	Kikuube	#CC1F24-#8F1118
+location_reconstructed	Masindi	#CC1F24-#8F1118
+location_reconstructed	Kiryandongo	#CC1F24-#8F1118
+location_reconstructed	Kagadi	#CC1F24-#8F1118
+location_reconstructed	Kibaale	#CC1F24-#8F1118
+location_reconstructed	Kakumiro	#CC1F24-#8F1118
+location_reconstructed	Kabarole	#CC1F24-#8F1118
+location_reconstructed	Bunyangabu	#CC1F24-#8F1118
+location_reconstructed	Kasese	#CC1F24-#8F1118
+location_reconstructed	Kyenjojo	#CC1F24-#8F1118
+location_reconstructed	Kyegegwa	#CC1F24-#8F1118
+location_reconstructed	Kamwenge	#CC1F24-#8F1118
+location_reconstructed	Kitagwenda	#CC1F24-#8F1118
+location_reconstructed	Rubirizi	#CC1F24-#8F1118
+location_reconstructed	Bushenyi	#CC1F24-#8F1118
+location_reconstructed	Mitooma	#CC1F24-#8F1118
+location_reconstructed	Sheema	#CC1F24-#8F1118
+location_reconstructed	Buhweju	#CC1F24-#8F1118
+location_reconstructed	Mbarara	#CC1F24-#8F1118
+location_reconstructed	Kazo	#CC1F24-#8F1118
+location_reconstructed	Kiruhura	#CC1F24-#8F1118
+location_reconstructed	Isingiro	#CC1F24-#8F1118
+location_reconstructed	Ntungamo	#CC1F24-#8F1118
+location_reconstructed	Rukungiri	#CC1F24-#8F1118
+location_reconstructed	Kanungu	#CC1F24-#8F1118
+location_reconstructed	Kisoro	#CC1F24-#8F1118
+location_reconstructed	Rubanda	#CC1F24-#8F1118
+location_reconstructed	Kabale	#CC1F24-#8F1118
+location_reconstructed	Rukiga	#CC1F24-#8F1118
+# Uganda / Central Region
+location_reconstructed	Kyankwanzi	#CC1F24-#8F1118
+location_reconstructed	Kiboga	#CC1F24-#8F1118
+location_reconstructed	Kasanda	#CC1F24-#8F1118
+location_reconstructed	Kassanda	#CC1F24-#8F1118
+location_reconstructed	Mubende	#CC1F24-#8F1118
+location_reconstructed	Mityana	#CC1F24-#8F1118
+location_reconstructed	Gomba	#CC1F24-#8F1118
+location_reconstructed	Sembabule	#CC1F24-#8F1118
+location_reconstructed	Lyantonde	#CC1F24-#8F1118
+location_reconstructed	Lwengo	#CC1F24-#8F1118
+location_reconstructed	Rakai	#CC1F24-#8F1118
+location_reconstructed	Kyotera	#CC1F24-#8F1118
+location_reconstructed	Bukomansimbi	#CC1F24-#8F1118
+location_reconstructed	Kalungu	#CC1F24-#8F1118
+location_reconstructed	Masaka	#CC1F24-#8F1118
+location_reconstructed	Kalangala	#CC1F24-#8F1118
+location_reconstructed	Butambala	#CC1F24-#8F1118
+location_reconstructed	Mpigi	#CC1F24-#8F1118
+location_reconstructed	Wakiso	#CC1F24-#8F1118
+location_reconstructed	Kampala	#CC1F24-#8F1118
+location_reconstructed	Nakaseke	#CC1F24-#8F1118
+location_reconstructed	Nakasongola	#CC1F24-#8F1118
+location_reconstructed	Luweero	#CC1F24-#8F1118
+location_reconstructed	Luwero	#CC1F24-#8F1118
+location_reconstructed	Mukono	#CC1F24-#8F1118
+location_reconstructed	Buikwe	#CC1F24-#8F1118
+location_reconstructed	Buvuma	#CC1F24-#8F1118
+location_reconstructed	Kayunga	#CC1F24-#8F1118
+# Uganda / Eastern Region
+location_reconstructed	Jinja	#CC1F24-#8F1118
+location_reconstructed	Mayuge	#CC1F24-#8F1118
+location_reconstructed	Bugiri	#CC1F24-#8F1118
+location_reconstructed	Namayingo	#CC1F24-#8F1118
+location_reconstructed	Iganga	#CC1F24-#8F1118
+location_reconstructed	Bugweri	#CC1F24-#8F1118
+location_reconstructed	Luuka	#CC1F24-#8F1118
+location_reconstructed	Kamuli	#CC1F24-#8F1118
+location_reconstructed	Buyende	#CC1F24-#8F1118
+location_reconstructed	Kaliro	#CC1F24-#8F1118
+location_reconstructed	Namutumba	#CC1F24-#8F1118
+location_reconstructed	Kibuku	#CC1F24-#8F1118
+location_reconstructed	Pallisa	#CC1F24-#8F1118
+location_reconstructed	Butebo	#CC1F24-#8F1118
+location_reconstructed	Budaka	#CC1F24-#8F1118
+location_reconstructed	Butaleja	#CC1F24-#8F1118
+location_reconstructed	Tororo	#CC1F24-#8F1118
+location_reconstructed	Busia	#CC1F24-#8F1118
+location_reconstructed	Mbale	#CC1F24-#8F1118
+location_reconstructed	Manafwa	#CC1F24-#8F1118
+location_reconstructed	Namisindwa	#CC1F24-#8F1118
+location_reconstructed	Bududa	#CC1F24-#8F1118
+location_reconstructed	Sironko	#CC1F24-#8F1118
+location_reconstructed	Bulambuli	#CC1F24-#8F1118
+location_reconstructed	Kapchorwa	#CC1F24-#8F1118
+location_reconstructed	Kween	#CC1F24-#8F1118
+location_reconstructed	Bukwo	#CC1F24-#8F1118
+location_reconstructed	Soroti	#CC1F24-#8F1118
+location_reconstructed	Serere	#CC1F24-#8F1118
+location_reconstructed	Ngora	#CC1F24-#8F1118
+location_reconstructed	Kumi	#CC1F24-#8F1118
+location_reconstructed	Bukedea	#CC1F24-#8F1118
+location_reconstructed	Kaberamaido	#CC1F24-#8F1118
+location_reconstructed	Kalaki	#CC1F24-#8F1118
+location_reconstructed	Amuria	#CC1F24-#8F1118
+location_reconstructed	Kapelebyong	#CC1F24-#8F1118
+location_reconstructed	Katakwi	#CC1F24-#8F1118
+
+# Locations / Health Zones (Combined Epicenter)
+# Democratic Republic of the Congo / Kongo-Central
+location_epicenter	Kitona	#6A3F2B-#9E6E52
+location_epicenter	Moanda	#6A3F2B-#9E6E52
+location_epicenter	Kuimba	#6A3F2B-#9E6E52
+location_epicenter	Kangu	#6A3F2B-#9E6E52
+location_epicenter	Lukula	#6A3F2B-#9E6E52
+location_epicenter	Tshela	#6A3F2B-#9E6E52
+location_epicenter	Kizu	#6A3F2B-#9E6E52
+location_epicenter	Boma Bungu	#6A3F2B-#9E6E52
+location_epicenter	Vaku	#6A3F2B-#9E6E52
+location_epicenter	Boma	#6A3F2B-#9E6E52
+location_epicenter	Kinkonzi	#6A3F2B-#9E6E52
+location_epicenter	Seke-Banza	#6A3F2B-#9E6E52
+location_epicenter	Nzanza	#6A3F2B-#9E6E52
+location_epicenter	Matadi	#6A3F2B-#9E6E52
+location_epicenter	Inga	#6A3F2B-#9E6E52
+location_epicenter	Kibunzi	#6A3F2B-#9E6E52
+location_epicenter	Nsona-Mpangu	#6A3F2B-#9E6E52
+location_epicenter	Luozi	#6A3F2B-#9E6E52
+location_epicenter	Mangembo	#6A3F2B-#9E6E52
+location_epicenter	Kimpese	#6A3F2B-#9E6E52
+location_epicenter	Kwilu-Ngongo	#6A3F2B-#9E6E52
+location_epicenter	Gombe-Matadi	#6A3F2B-#9E6E52
+location_epicenter	Mbanza-Ngungu	#6A3F2B-#9E6E52
+location_epicenter	Kimpangu	#6A3F2B-#9E6E52
+location_epicenter	Boko-Kivulu	#6A3F2B-#9E6E52
+location_epicenter	Sona-Bata	#6A3F2B-#9E6E52
+location_epicenter	Kisantu	#6A3F2B-#9E6E52
+location_epicenter	Ngidinga	#6A3F2B-#9E6E52
+location_epicenter	Nselo	#6A3F2B-#9E6E52
+location_epicenter	Kimvula	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kinshasa
+location_epicenter	Mont Ngafula II	#6A3F2B-#9E6E52
+location_epicenter	Binza Ozone	#6A3F2B-#9E6E52
+location_epicenter	Binza Meteo	#6A3F2B-#9E6E52
+location_epicenter	Kintambo	#6A3F2B-#9E6E52
+location_epicenter	Selembao	#6A3F2B-#9E6E52
+location_epicenter	Bandalungwa	#6A3F2B-#9E6E52
+location_epicenter	Kokolo	#6A3F2B-#9E6E52
+location_epicenter	Bumbu	#6A3F2B-#9E6E52
+location_epicenter	Gombe	#6A3F2B-#9E6E52
+location_epicenter	Mont Ngafula I	#6A3F2B-#9E6E52
+location_epicenter	Ngiri-Ngiri	#6A3F2B-#9E6E52
+location_epicenter	Lingwala	#6A3F2B-#9E6E52
+location_epicenter	Police	#6A3F2B-#9E6E52
+location_epicenter	Kasa-Vubu	#6A3F2B-#9E6E52
+location_epicenter	Makala	#6A3F2B-#9E6E52
+location_epicenter	Kinshasa	#6A3F2B-#9E6E52
+location_epicenter	Kalamu I	#6A3F2B-#9E6E52
+location_epicenter	Kalamu II	#6A3F2B-#9E6E52
+location_epicenter	Lemba	#6A3F2B-#9E6E52
+location_epicenter	Ngaba	#6A3F2B-#9E6E52
+location_epicenter	Barumbu	#6A3F2B-#9E6E52
+location_epicenter	Limete	#6A3F2B-#9E6E52
+location_epicenter	Kisenso	#6A3F2B-#9E6E52
+location_epicenter	Matete	#6A3F2B-#9E6E52
+location_epicenter	Kingabwa	#6A3F2B-#9E6E52
+location_epicenter	Kimbanseke	#6A3F2B-#9E6E52
+location_epicenter	Ndjili	#6A3F2B-#9E6E52
+location_epicenter	Masina II	#6A3F2B-#9E6E52
+location_epicenter	Biyela	#6A3F2B-#9E6E52
+location_epicenter	Kingasani	#6A3F2B-#9E6E52
+location_epicenter	Masina I	#6A3F2B-#9E6E52
+location_epicenter	Kikimi	#6A3F2B-#9E6E52
+location_epicenter	Nsele	#6A3F2B-#9E6E52
+location_epicenter	Maluku II	#6A3F2B-#9E6E52
+location_epicenter	Maluku I	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwango
+location_epicenter	Popokabaka	#6A3F2B-#9E6E52
+location_epicenter	Boko	#6A3F2B-#9E6E52
+location_epicenter	Kasongo Lunda	#6A3F2B-#9E6E52
+location_epicenter	Kimbau	#6A3F2B-#9E6E52
+location_epicenter	Wamba Lwadi	#6A3F2B-#9E6E52
+location_epicenter	Kitenda	#6A3F2B-#9E6E52
+location_epicenter	Tembo	#6A3F2B-#9E6E52
+location_epicenter	Kenge	#6A3F2B-#9E6E52
+location_epicenter	Mwela Lembwa	#6A3F2B-#9E6E52
+location_epicenter	Panzi	#6A3F2B-#9E6E52
+location_epicenter	Feshi	#6A3F2B-#9E6E52
+location_epicenter	Kajiji	#6A3F2B-#9E6E52
+location_epicenter	Kisanji	#6A3F2B-#9E6E52
+location_epicenter	Kahemba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kwilu
+location_epicenter	Kikongo	#6A3F2B-#9E6E52
+location_epicenter	Bandundu	#6A3F2B-#9E6E52
+location_epicenter	Moanza	#6A3F2B-#9E6E52
+location_epicenter	Masi-Manimba	#6A3F2B-#9E6E52
+location_epicenter	Bagata	#6A3F2B-#9E6E52
+location_epicenter	Yasa-Bonga	#6A3F2B-#9E6E52
+location_epicenter	Mosango	#6A3F2B-#9E6E52
+location_epicenter	Vanga	#6A3F2B-#9E6E52
+location_epicenter	Kingandu	#6A3F2B-#9E6E52
+location_epicenter	Pay Kongila	#6A3F2B-#9E6E52
+location_epicenter	Sia	#6A3F2B-#9E6E52
+location_epicenter	Djuma	#6A3F2B-#9E6E52
+location_epicenter	Kikwit-Sud	#6A3F2B-#9E6E52
+location_epicenter	Kikwit-Nord	#6A3F2B-#9E6E52
+location_epicenter	Bulungu	#6A3F2B-#9E6E52
+location_epicenter	Lusanga	#6A3F2B-#9E6E52
+location_epicenter	Mokala	#6A3F2B-#9E6E52
+location_epicenter	Mungindu	#6A3F2B-#9E6E52
+location_epicenter	Gungu	#6A3F2B-#9E6E52
+location_epicenter	Kimputu	#6A3F2B-#9E6E52
+location_epicenter	Idiofa	#6A3F2B-#9E6E52
+location_epicenter	Ipamu	#6A3F2B-#9E6E52
+location_epicenter	Koshibanda	#6A3F2B-#9E6E52
+location_epicenter	Mukedi	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maï-Ndombe
+location_epicenter	Bolobo	#6A3F2B-#9E6E52
+location_epicenter	Yumbi	#6A3F2B-#9E6E52
+location_epicenter	Kwamouth	#6A3F2B-#9E6E52
+location_epicenter	Ntandembelo	#6A3F2B-#9E6E52
+location_epicenter	Mushie	#6A3F2B-#9E6E52
+location_epicenter	Banjow Moke	#6A3F2B-#9E6E52
+location_epicenter	Nioki	#6A3F2B-#9E6E52
+location_epicenter	Bokoro	#6A3F2B-#9E6E52
+location_epicenter	Inongo	#6A3F2B-#9E6E52
+location_epicenter	Penjwa	#6A3F2B-#9E6E52
+location_epicenter	Bosobe	#6A3F2B-#9E6E52
+location_epicenter	Kiri	#6A3F2B-#9E6E52
+location_epicenter	Oshwe	#6A3F2B-#9E6E52
+location_epicenter	Mimia	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Equateur
+location_epicenter	Lukolela	#6A3F2B-#9E6E52
+location_epicenter	Irebu	#6A3F2B-#9E6E52
+location_epicenter	Ntondo	#6A3F2B-#9E6E52
+location_epicenter	Lilanga Bobangi	#6A3F2B-#9E6E52
+location_epicenter	Bolenge	#6A3F2B-#9E6E52
+location_epicenter	Wangata	#6A3F2B-#9E6E52
+location_epicenter	Bikoro	#6A3F2B-#9E6E52
+location_epicenter	Mbandaka	#6A3F2B-#9E6E52
+location_epicenter	Bomongo	#6A3F2B-#9E6E52
+location_epicenter	Iboko	#6A3F2B-#9E6E52
+location_epicenter	Ingende	#6A3F2B-#9E6E52
+location_epicenter	Lolanga Mampoko	#6A3F2B-#9E6E52
+location_epicenter	Makanza	#6A3F2B-#9E6E52
+location_epicenter	Bolomba	#6A3F2B-#9E6E52
+location_epicenter	Lotumbe	#6A3F2B-#9E6E52
+location_epicenter	Basankusu	#6A3F2B-#9E6E52
+location_epicenter	Monieka	#6A3F2B-#9E6E52
+location_epicenter	Djombo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sud-Ubangi
+location_epicenter	Bokonzi	#6A3F2B-#9E6E52
+location_epicenter	Zongo	#6A3F2B-#9E6E52
+location_epicenter	Mawuya	#6A3F2B-#9E6E52
+location_epicenter	Kungu	#6A3F2B-#9E6E52
+location_epicenter	Boto	#6A3F2B-#9E6E52
+location_epicenter	Libenge	#6A3F2B-#9E6E52
+location_epicenter	Bwamanda	#6A3F2B-#9E6E52
+location_epicenter	Bangabola	#6A3F2B-#9E6E52
+location_epicenter	Tandala	#6A3F2B-#9E6E52
+location_epicenter	Budjala	#6A3F2B-#9E6E52
+location_epicenter	Bogosenubia	#6A3F2B-#9E6E52
+location_epicenter	Gemena	#6A3F2B-#9E6E52
+location_epicenter	Bulu	#6A3F2B-#9E6E52
+location_epicenter	Bominenge	#6A3F2B-#9E6E52
+location_epicenter	Mbaya	#6A3F2B-#9E6E52
+location_epicenter	Ndage	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Nord-Ubangi
+location_epicenter	Bili (Nord-Ubangi)	#6A3F2B-#9E6E52
+location_epicenter	Bosobolo	#6A3F2B-#9E6E52
+location_epicenter	Karawa	#6A3F2B-#9E6E52
+location_epicenter	Loko	#6A3F2B-#9E6E52
+location_epicenter	Gbadolite	#6A3F2B-#9E6E52
+location_epicenter	Mobayi Mbongo	#6A3F2B-#9E6E52
+location_epicenter	Businga	#6A3F2B-#9E6E52
+location_epicenter	Wasolo	#6A3F2B-#9E6E52
+location_epicenter	Abuzi	#6A3F2B-#9E6E52
+location_epicenter	Yakoma	#6A3F2B-#9E6E52
+location_epicenter	Wapinda	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Mongala
+location_epicenter	Boso Mondanda	#6A3F2B-#9E6E52
+location_epicenter	Binga	#6A3F2B-#9E6E52
+location_epicenter	Pimu	#6A3F2B-#9E6E52
+location_epicenter	Boso Manzi	#6A3F2B-#9E6E52
+location_epicenter	Lisala	#6A3F2B-#9E6E52
+location_epicenter	Bongandanga	#6A3F2B-#9E6E52
+location_epicenter	Bosondjo	#6A3F2B-#9E6E52
+location_epicenter	Yamaluka	#6A3F2B-#9E6E52
+location_epicenter	Yambuku	#6A3F2B-#9E6E52
+location_epicenter	Bumba	#6A3F2B-#9E6E52
+location_epicenter	Yamongili	#6A3F2B-#9E6E52
+location_epicenter	Lolo	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshuapa
+location_epicenter	Boende	#6A3F2B-#9E6E52
+location_epicenter	Befale	#6A3F2B-#9E6E52
+location_epicenter	Monkoto	#6A3F2B-#9E6E52
+location_epicenter	Wema	#6A3F2B-#9E6E52
+location_epicenter	Mompono	#6A3F2B-#9E6E52
+location_epicenter	Bosanga	#6A3F2B-#9E6E52
+location_epicenter	Bokungu	#6A3F2B-#9E6E52
+location_epicenter	Lingomo	#6A3F2B-#9E6E52
+location_epicenter	Yalifafo	#6A3F2B-#9E6E52
+location_epicenter	Djolu	#6A3F2B-#9E6E52
+location_epicenter	Mondombe	#6A3F2B-#9E6E52
+location_epicenter	Ikela	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï
+location_epicenter	Kitangwa	#6A3F2B-#9E6E52
+location_epicenter	Nyanga	#6A3F2B-#9E6E52
+location_epicenter	Banga Lubaka	#6A3F2B-#9E6E52
+location_epicenter	Tshikapa	#6A3F2B-#9E6E52
+location_epicenter	Mikope	#6A3F2B-#9E6E52
+location_epicenter	Ilebo	#6A3F2B-#9E6E52
+location_epicenter	Kanzala	#6A3F2B-#9E6E52
+location_epicenter	Kalonda Ouest	#6A3F2B-#9E6E52
+location_epicenter	Kamonia	#6A3F2B-#9E6E52
+location_epicenter	Ndjoko-Mpunda	#6A3F2B-#9E6E52
+location_epicenter	Mushenge	#6A3F2B-#9E6E52
+location_epicenter	Kamwesha	#6A3F2B-#9E6E52
+location_epicenter	Dekese	#6A3F2B-#9E6E52
+location_epicenter	Mutena	#6A3F2B-#9E6E52
+location_epicenter	Luebo	#6A3F2B-#9E6E52
+location_epicenter	Mweka	#6A3F2B-#9E6E52
+location_epicenter	Bulape	#6A3F2B-#9E6E52
+location_epicenter	Kakenge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Central
+location_epicenter	Kalomba	#6A3F2B-#9E6E52
+location_epicenter	Ndekesha	#6A3F2B-#9E6E52
+location_epicenter	Tshibala	#6A3F2B-#9E6E52
+location_epicenter	Luambo	#6A3F2B-#9E6E52
+location_epicenter	Bena Leka	#6A3F2B-#9E6E52
+location_epicenter	Mikalayi	#6A3F2B-#9E6E52
+location_epicenter	Bilomba	#6A3F2B-#9E6E52
+location_epicenter	Demba	#6A3F2B-#9E6E52
+location_epicenter	Katoka	#6A3F2B-#9E6E52
+location_epicenter	Bobozo	#6A3F2B-#9E6E52
+location_epicenter	Ndesha	#6A3F2B-#9E6E52
+location_epicenter	Kananga	#6A3F2B-#9E6E52
+location_epicenter	Lukonga	#6A3F2B-#9E6E52
+location_epicenter	Tshikaji	#6A3F2B-#9E6E52
+location_epicenter	Luiza	#6A3F2B-#9E6E52
+location_epicenter	Masuika	#6A3F2B-#9E6E52
+location_epicenter	Bunkonde	#6A3F2B-#9E6E52
+location_epicenter	Mutoto	#6A3F2B-#9E6E52
+location_epicenter	Muetshi	#6A3F2B-#9E6E52
+location_epicenter	Tshikula	#6A3F2B-#9E6E52
+location_epicenter	Lubondaie	#6A3F2B-#9E6E52
+location_epicenter	Bena Tshiadi	#6A3F2B-#9E6E52
+location_epicenter	Katende	#6A3F2B-#9E6E52
+location_epicenter	Dibaya	#6A3F2B-#9E6E52
+location_epicenter	Yangala	#6A3F2B-#9E6E52
+location_epicenter	Lubunga (Kasaï-Central)	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Kasaï-Oriental
+location_epicenter	Kabeya Kamuanga	#6A3F2B-#9E6E52
+location_epicenter	Cilundu	#6A3F2B-#9E6E52
+location_epicenter	Miabi	#6A3F2B-#9E6E52
+location_epicenter	Tshishimbi	#6A3F2B-#9E6E52
+location_epicenter	Mpokolo	#6A3F2B-#9E6E52
+location_epicenter	Nzaba	#6A3F2B-#9E6E52
+location_epicenter	Bipemba	#6A3F2B-#9E6E52
+location_epicenter	Mukumbi	#6A3F2B-#9E6E52
+location_epicenter	Diulu	#6A3F2B-#9E6E52
+location_epicenter	Kansele	#6A3F2B-#9E6E52
+location_epicenter	Lubilanji	#6A3F2B-#9E6E52
+location_epicenter	Bonzola	#6A3F2B-#9E6E52
+location_epicenter	Kasansa	#6A3F2B-#9E6E52
+location_epicenter	Dibindi	#6A3F2B-#9E6E52
+location_epicenter	Muya	#6A3F2B-#9E6E52
+location_epicenter	Lukelenge	#6A3F2B-#9E6E52
+location_epicenter	Tshilenge	#6A3F2B-#9E6E52
+location_epicenter	Bibanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Sankuru
+location_epicenter	Kole	#6A3F2B-#9E6E52
+location_epicenter	Tshudi Loto	#6A3F2B-#9E6E52
+location_epicenter	Bena Dibele	#6A3F2B-#9E6E52
+location_epicenter	Lusambo	#6A3F2B-#9E6E52
+location_epicenter	Omendjadi	#6A3F2B-#9E6E52
+location_epicenter	Ototo	#6A3F2B-#9E6E52
+location_epicenter	Vanga Kete	#6A3F2B-#9E6E52
+location_epicenter	Lodja	#6A3F2B-#9E6E52
+location_epicenter	Lomela	#6A3F2B-#9E6E52
+location_epicenter	Pania Mutombo	#6A3F2B-#9E6E52
+location_epicenter	Djalo Djeka	#6A3F2B-#9E6E52
+location_epicenter	Minga	#6A3F2B-#9E6E52
+location_epicenter	Dikungu	#6A3F2B-#9E6E52
+location_epicenter	Tshumbe	#6A3F2B-#9E6E52
+location_epicenter	Wembo Nyama	#6A3F2B-#9E6E52
+location_epicenter	Katako Kombe	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lomami
+location_epicenter	Kamiji	#6A3F2B-#9E6E52
+location_epicenter	Wikong	#6A3F2B-#9E6E52
+location_epicenter	Mwene Ditu	#6A3F2B-#9E6E52
+location_epicenter	Makota	#6A3F2B-#9E6E52
+location_epicenter	Kalenda	#6A3F2B-#9E6E52
+location_epicenter	Kanda Kanda	#6A3F2B-#9E6E52
+location_epicenter	Luputa	#6A3F2B-#9E6E52
+location_epicenter	Mulumba	#6A3F2B-#9E6E52
+location_epicenter	Ngandajika	#6A3F2B-#9E6E52
+location_epicenter	Kalambayi Kabanga	#6A3F2B-#9E6E52
+location_epicenter	Kabinda	#6A3F2B-#9E6E52
+location_epicenter	Ludimbi Lukula	#6A3F2B-#9E6E52
+location_epicenter	Tshofa	#6A3F2B-#9E6E52
+location_epicenter	Kalonda Est	#6A3F2B-#9E6E52
+location_epicenter	Kamana	#6A3F2B-#9E6E52
+location_epicenter	Lubao	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Lualaba
+location_epicenter	Kapanga	#6A3F2B-#9E6E52
+location_epicenter	Sandoa	#6A3F2B-#9E6E52
+location_epicenter	Dilolo	#6A3F2B-#9E6E52
+location_epicenter	Kalamba	#6A3F2B-#9E6E52
+location_epicenter	Kasaji	#6A3F2B-#9E6E52
+location_epicenter	Kafakumba	#6A3F2B-#9E6E52
+location_epicenter	Mutshatsha	#6A3F2B-#9E6E52
+location_epicenter	Dilala	#6A3F2B-#9E6E52
+location_epicenter	Kanzenze	#6A3F2B-#9E6E52
+location_epicenter	Lualaba	#6A3F2B-#9E6E52
+location_epicenter	Lubudi	#6A3F2B-#9E6E52
+location_epicenter	Fungurume	#6A3F2B-#9E6E52
+location_epicenter	Bunkeya	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Lomami
+location_epicenter	Kaniama	#6A3F2B-#9E6E52
+location_epicenter	Baka	#6A3F2B-#9E6E52
+location_epicenter	Kinda	#6A3F2B-#9E6E52
+location_epicenter	Kayamba	#6A3F2B-#9E6E52
+location_epicenter	Songa	#6A3F2B-#9E6E52
+location_epicenter	Kamina	#6A3F2B-#9E6E52
+location_epicenter	Kabongo	#6A3F2B-#9E6E52
+location_epicenter	Kitenge	#6A3F2B-#9E6E52
+location_epicenter	Bukama	#6A3F2B-#9E6E52
+location_epicenter	Kabondo Dianda	#6A3F2B-#9E6E52
+location_epicenter	Butumba	#6A3F2B-#9E6E52
+location_epicenter	Kinkondja	#6A3F2B-#9E6E52
+location_epicenter	Malemba	#6A3F2B-#9E6E52
+location_epicenter	Lwamba	#6A3F2B-#9E6E52
+location_epicenter	Mulongo	#6A3F2B-#9E6E52
+location_epicenter	Mukanga	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Katanga
+location_epicenter	Manika	#6A3F2B-#9E6E52
+location_epicenter	Kilela Balanda	#6A3F2B-#9E6E52
+location_epicenter	Panda	#6A3F2B-#9E6E52
+location_epicenter	Likasi	#6A3F2B-#9E6E52
+location_epicenter	Kambove	#6A3F2B-#9E6E52
+location_epicenter	Mufunga Sampwe	#6A3F2B-#9E6E52
+location_epicenter	Kapolowe	#6A3F2B-#9E6E52
+location_epicenter	Kikula	#6A3F2B-#9E6E52
+location_epicenter	Mitwaba	#6A3F2B-#9E6E52
+location_epicenter	Kisanga	#6A3F2B-#9E6E52
+location_epicenter	Kipushi	#6A3F2B-#9E6E52
+location_epicenter	Katuba	#6A3F2B-#9E6E52
+location_epicenter	Lubumbashi	#6A3F2B-#9E6E52
+location_epicenter	Kamalondo	#6A3F2B-#9E6E52
+location_epicenter	Kowe	#6A3F2B-#9E6E52
+location_epicenter	Kenya	#6A3F2B-#9E6E52
+location_epicenter	Vangu	#6A3F2B-#9E6E52
+location_epicenter	Mumbunda	#6A3F2B-#9E6E52
+location_epicenter	Kampemba	#6A3F2B-#9E6E52
+location_epicenter	Tshamilemba	#6A3F2B-#9E6E52
+location_epicenter	Lukafu	#6A3F2B-#9E6E52
+location_epicenter	Rwashi	#6A3F2B-#9E6E52
+location_epicenter	Kafubu	#6A3F2B-#9E6E52
+location_epicenter	Kilwa	#6A3F2B-#9E6E52
+location_epicenter	Kashobwe	#6A3F2B-#9E6E52
+location_epicenter	Kasenga	#6A3F2B-#9E6E52
+location_epicenter	Sakania	#6A3F2B-#9E6E52
+location_epicenter	Pweto	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tanganyika
+location_epicenter	Kabalo	#6A3F2B-#9E6E52
+location_epicenter	Ankoro	#6A3F2B-#9E6E52
+location_epicenter	Kongolo	#6A3F2B-#9E6E52
+location_epicenter	Manono	#6A3F2B-#9E6E52
+location_epicenter	Mbulula	#6A3F2B-#9E6E52
+location_epicenter	Nyunzu	#6A3F2B-#9E6E52
+location_epicenter	Kiyambi	#6A3F2B-#9E6E52
+location_epicenter	Nyemba	#6A3F2B-#9E6E52
+location_epicenter	Kalemie	#6A3F2B-#9E6E52
+location_epicenter	Kansimba	#6A3F2B-#9E6E52
+location_epicenter	Moba	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Bas-Uele
+location_epicenter	Monga	#6A3F2B-#9E6E52
+location_epicenter	Bondo	#6A3F2B-#9E6E52
+location_epicenter	Likati	#6A3F2B-#9E6E52
+location_epicenter	Aketi	#6A3F2B-#9E6E52
+location_epicenter	Bili (Bas-Uele)	#6A3F2B-#9E6E52
+location_epicenter	Buta	#6A3F2B-#9E6E52
+location_epicenter	Titule	#6A3F2B-#9E6E52
+location_epicenter	Ganga	#6A3F2B-#9E6E52
+location_epicenter	Ango	#6A3F2B-#9E6E52
+location_epicenter	Poko	#6A3F2B-#9E6E52
+location_epicenter	Viadana	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Tshopo
+location_epicenter	Yahuma	#6A3F2B-#9E6E52
+location_epicenter	Yalimbongo	#6A3F2B-#9E6E52
+location_epicenter	Basoko	#6A3F2B-#9E6E52
+location_epicenter	Yahisuli	#6A3F2B-#9E6E52
+location_epicenter	Yabaondo	#6A3F2B-#9E6E52
+location_epicenter	Opala	#6A3F2B-#9E6E52
+location_epicenter	Isangi	#6A3F2B-#9E6E52
+location_epicenter	Basali	#6A3F2B-#9E6E52
+location_epicenter	Yaleko	#6A3F2B-#9E6E52
+location_epicenter	Yakusu	#6A3F2B-#9E6E52
+location_epicenter	Bengamisa	#6A3F2B-#9E6E52
+location_epicenter	Ubundu	#6A3F2B-#9E6E52
+location_epicenter	Mangobo	#6A3F2B-#9E6E52
+location_epicenter	Lubunga (Tshopo)	#6A3F2B-#9E6E52
+location_epicenter	Makiso Kisangani	#6A3F2B-#9E6E52
+location_epicenter	Tshopo	#6A3F2B-#9E6E52
+location_epicenter	Kabondo	#6A3F2B-#9E6E52
+location_epicenter	Lowa	#6A3F2B-#9E6E52
+location_epicenter	Banalia	#6A3F2B-#9E6E52
+location_epicenter	Wanierukula	#6A3F2B-#9E6E52
+location_epicenter	Bafwasende	#6A3F2B-#9E6E52
+location_epicenter	Opienge	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Maniema
+location_epicenter	Tunda	#6A3F2B-#9E6E52
+location_epicenter	Kibombo	#6A3F2B-#9E6E52
+location_epicenter	Kailo	#6A3F2B-#9E6E52
+location_epicenter	Kindu	#6A3F2B-#9E6E52
+location_epicenter	Alunguli	#6A3F2B-#9E6E52
+location_epicenter	Ferekeni	#6A3F2B-#9E6E52
+location_epicenter	Kunda	#6A3F2B-#9E6E52
+location_epicenter	Samba	#6A3F2B-#9E6E52
+location_epicenter	Kampene	#6A3F2B-#9E6E52
+location_epicenter	Obokote	#6A3F2B-#9E6E52
+location_epicenter	Pangi	#6A3F2B-#9E6E52
+location_epicenter	Kalima	#6A3F2B-#9E6E52
+location_epicenter	Kasongo	#6A3F2B-#9E6E52
+location_epicenter	Lubutu	#6A3F2B-#9E6E52
+location_epicenter	Punia	#6A3F2B-#9E6E52
+location_epicenter	Lusangi	#6A3F2B-#9E6E52
+location_epicenter	Saramabila	#6A3F2B-#9E6E52
+location_epicenter	Kabambare	#6A3F2B-#9E6E52
+# Democratic Republic of the Congo / Haut-Uele
+location_epicenter	Isiro	#6B21A8-#A259E0
+location_epicenter	Pawa	#6B21A8-#A259E0
+location_epicenter	Doruma	#6B21A8-#A259E0
+location_epicenter	Boma Mangbetu	#6B21A8-#A259E0
+location_epicenter	Niangara	#6B21A8-#A259E0
+location_epicenter	Wamba	#6B21A8-#A259E0
+location_epicenter	Rungu	#6B21A8-#A259E0
+location_epicenter	Gombari	#6B21A8-#A259E0
+location_epicenter	Dungu	#6B21A8-#A259E0
+location_epicenter	Watsa	#6B21A8-#A259E0
+location_epicenter	Faradje	#6B21A8-#A259E0
+location_epicenter	Makoro	#6B21A8-#A259E0
+location_epicenter	Aba	#6B21A8-#A259E0
+# Democratic Republic of the Congo / Ituri
+location_epicenter	Nia Nia	rainbow:0.13-0.88
+location_epicenter	Mambasa	rainbow:0.13-0.88
+location_epicenter	Mandima	rainbow:0.13-0.88
+location_epicenter	Lolwa	rainbow:0.13-0.88
+location_epicenter	Komanda	rainbow:0.13-0.88
+location_epicenter	Nyankunde	rainbow:0.13-0.88
+location_epicenter	Boga	rainbow:0.13-0.88
+location_epicenter	Gety	rainbow:0.13-0.88
+location_epicenter	Bunia|Mongbwalu|Rwampara	rainbow:0.13-0.88
+location_epicenter	Bahwere	rainbow:0.13-0.88
+location_epicenter	Lita	rainbow:0.13-0.88
+location_epicenter	Tchomia	rainbow:0.13-0.88
+location_epicenter	Kilo	rainbow:0.13-0.88
+location_epicenter	Bambu	rainbow:0.13-0.88
+location_epicenter	Damas	rainbow:0.13-0.88
+location_epicenter	Nizi	rainbow:0.13-0.88
+location_epicenter	Drodro	rainbow:0.13-0.88
+location_epicenter	Jiba	rainbow:0.13-0.88
+location_epicenter	Mangala	rainbow:0.13-0.88
+location_epicenter	Fataki	rainbow:0.13-0.88
+location_epicenter	Linga	rainbow:0.13-0.88
+location_epicenter	Rethy	rainbow:0.13-0.88
+location_epicenter	Kambala	rainbow:0.13-0.88
+location_epicenter	Rimba	rainbow:0.13-0.88
+location_epicenter	Logo	rainbow:0.13-0.88
+location_epicenter	Mahagi	rainbow:0.13-0.88
+location_epicenter	Angumu	rainbow:0.13-0.88
+location_epicenter	Nyarambe	rainbow:0.13-0.88
+location_epicenter	Biringi	rainbow:0.13-0.88
+location_epicenter	Aungba	rainbow:0.13-0.88
+location_epicenter	Aru	rainbow:0.13-0.88
+location_epicenter	Adja	rainbow:0.13-0.88
+location_epicenter	Ariwara	rainbow:0.13-0.88
+location_epicenter	Laybo	rainbow:0.13-0.88
+location_epicenter	Adi	rainbow:0.13-0.88
+# Democratic Republic of the Congo / Nord-Kivu
+location_epicenter	Oicha	#AD1F62-#E361A0
+location_epicenter	Kamango	#AD1F62-#E361A0
+location_epicenter	Beni	#AD1F62-#E361A0
+location_epicenter	Mabalako	#AD1F62-#E361A0
+location_epicenter	Kalunguta	#AD1F62-#E361A0
+location_epicenter	Manguredjipa	#AD1F62-#E361A0
+location_epicenter	Mutwanga	#AD1F62-#E361A0
+location_epicenter	Vuhovi	#AD1F62-#E361A0
+location_epicenter	Biena	#AD1F62-#E361A0
+location_epicenter	Butembo	#AD1F62-#E361A0
+location_epicenter	Katwa	#AD1F62-#E361A0
+location_epicenter	Musienene	#AD1F62-#E361A0
+location_epicenter	Kyondo	#AD1F62-#E361A0
+location_epicenter	Masereka	#AD1F62-#E361A0
+location_epicenter	Alimbongo	#AD1F62-#E361A0
+location_epicenter	Lubero	#AD1F62-#E361A0
+location_epicenter	Kayna	#AD1F62-#E361A0
+location_epicenter	Pinga	#AD1F62-#E361A0
+location_epicenter	Binza	#AD1F62-#E361A0
+location_epicenter	Kibirizi	#AD1F62-#E361A0
+location_epicenter	Walikale	#AD1F62-#E361A0
+location_epicenter	Bambo	#AD1F62-#E361A0
+location_epicenter	Mweso	#AD1F62-#E361A0
+location_epicenter	Rwanguba	#AD1F62-#E361A0
+location_epicenter	Birambizo	#AD1F62-#E361A0
+location_epicenter	Kibua	#AD1F62-#E361A0
+location_epicenter	Rutshuru	#AD1F62-#E361A0
+location_epicenter	Masisi	#AD1F62-#E361A0
+location_epicenter	Nyiragongo	#AD1F62-#E361A0
+location_epicenter	Kirotshe	#AD1F62-#E361A0
+location_epicenter	Karisimbi	#AD1F62-#E361A0
+location_epicenter	Katoyi	#AD1F62-#E361A0
+location_epicenter	Goma	#AD1F62-#E361A0
+location_epicenter	Itebero	#AD1F62-#E361A0
+# Democratic Republic of the Congo / Sud-Kivu
+location_epicenter	Minova	#AD1F62-#E361A0
+location_epicenter	Idjwi	#AD1F62-#E361A0
+location_epicenter	Bunyakiri	#AD1F62-#E361A0
+location_epicenter	Kalehe	#AD1F62-#E361A0
+location_epicenter	Katana	#AD1F62-#E361A0
+location_epicenter	Lulingu	#AD1F62-#E361A0
+location_epicenter	Kalonge	#AD1F62-#E361A0
+location_epicenter	Miti Murhesa	#AD1F62-#E361A0
+location_epicenter	Kabare	#AD1F62-#E361A0
+location_epicenter	Bagira	#AD1F62-#E361A0
+location_epicenter	Kadutu	#AD1F62-#E361A0
+location_epicenter	Ibanda	#AD1F62-#E361A0
+location_epicenter	Kaniola	#AD1F62-#E361A0
+location_epicenter	Mulungu	#AD1F62-#E361A0
+location_epicenter	Nyantende	#AD1F62-#E361A0
+location_epicenter	Walungu	#AD1F62-#E361A0
+location_epicenter	Nyangezi	#AD1F62-#E361A0
+location_epicenter	Mubumbano	#AD1F62-#E361A0
+location_epicenter	Kaziba	#AD1F62-#E361A0
+location_epicenter	Shabunda	#AD1F62-#E361A0
+location_epicenter	Mwana	#AD1F62-#E361A0
+location_epicenter	Lemera	#AD1F62-#E361A0
+location_epicenter	Mwenga	#AD1F62-#E361A0
+location_epicenter	Ruzizi	#AD1F62-#E361A0
+location_epicenter	Kamituga	#AD1F62-#E361A0
+location_epicenter	Hauts-Plateaux	#AD1F62-#E361A0
+location_epicenter	Uvira	#AD1F62-#E361A0
+location_epicenter	Kitutu	#AD1F62-#E361A0
+location_epicenter	Itombwe	#AD1F62-#E361A0
+location_epicenter	Kalole	#AD1F62-#E361A0
+location_epicenter	Nundu	#AD1F62-#E361A0
+location_epicenter	Minembwe	#AD1F62-#E361A0
+location_epicenter	Kimbi Lulenge	#AD1F62-#E361A0
+location_epicenter	Fizi	#AD1F62-#E361A0
+# Uganda / Northern Region
+location_epicenter	Koboko	#CC1F24-#8F1118
+location_epicenter	Yumbe	#CC1F24-#8F1118
+location_epicenter	Maracha	#CC1F24-#8F1118
+location_epicenter	Terego	#CC1F24-#8F1118
+location_epicenter	Arua	#CC1F24-#8F1118
+location_epicenter	Madi-Okollo	#CC1F24-#8F1118
+location_epicenter	Zombo	#CC1F24-#8F1118
+location_epicenter	Nebbi	#CC1F24-#8F1118
+location_epicenter	Pakwach	#CC1F24-#8F1118
+location_epicenter	Obongi	#CC1F24-#8F1118
+location_epicenter	Moyo	#CC1F24-#8F1118
+location_epicenter	Adjumani	#CC1F24-#8F1118
+location_epicenter	Amuru	#CC1F24-#8F1118
+location_epicenter	Nwoya	#CC1F24-#8F1118
+location_epicenter	Gulu	#CC1F24-#8F1118
+location_epicenter	Omoro	#CC1F24-#8F1118
+location_epicenter	Lamwo	#CC1F24-#8F1118
+location_epicenter	Kitgum	#CC1F24-#8F1118
+location_epicenter	Pader	#CC1F24-#8F1118
+location_epicenter	Agago	#CC1F24-#8F1118
+location_epicenter	Oyam	#CC1F24-#8F1118
+location_epicenter	Apac	#CC1F24-#8F1118
+location_epicenter	Kwania	#CC1F24-#8F1118
+location_epicenter	Lira	#CC1F24-#8F1118
+location_epicenter	Dokolo	#CC1F24-#8F1118
+location_epicenter	Amolatar	#CC1F24-#8F1118
+location_epicenter	Alebtong	#CC1F24-#8F1118
+location_epicenter	Otuke	#CC1F24-#8F1118
+location_epicenter	Abim	#CC1F24-#8F1118
+location_epicenter	Karenga	#CC1F24-#8F1118
+location_epicenter	Kaabong	#CC1F24-#8F1118
+location_epicenter	Kotido	#CC1F24-#8F1118
+location_epicenter	Napak	#CC1F24-#8F1118
+location_epicenter	Moroto	#CC1F24-#8F1118
+location_epicenter	Nabilatuk	#CC1F24-#8F1118
+location_epicenter	Nakapiripirit	#CC1F24-#8F1118
+location_epicenter	Amudat	#CC1F24-#8F1118
+# Uganda / Western Region
+location_epicenter	Bundibugyo	#CC1F24-#8F1118
+location_epicenter	Ntoroko	#CC1F24-#8F1118
+location_epicenter	Buliisa	#CC1F24-#8F1118
+location_epicenter	Hoima	#CC1F24-#8F1118
+location_epicenter	Kikuube	#CC1F24-#8F1118
+location_epicenter	Masindi	#CC1F24-#8F1118
+location_epicenter	Kiryandongo	#CC1F24-#8F1118
+location_epicenter	Kagadi	#CC1F24-#8F1118
+location_epicenter	Kibaale	#CC1F24-#8F1118
+location_epicenter	Kakumiro	#CC1F24-#8F1118
+location_epicenter	Kabarole	#CC1F24-#8F1118
+location_epicenter	Bunyangabu	#CC1F24-#8F1118
+location_epicenter	Kasese	#CC1F24-#8F1118
+location_epicenter	Kyenjojo	#CC1F24-#8F1118
+location_epicenter	Kyegegwa	#CC1F24-#8F1118
+location_epicenter	Kamwenge	#CC1F24-#8F1118
+location_epicenter	Kitagwenda	#CC1F24-#8F1118
+location_epicenter	Rubirizi	#CC1F24-#8F1118
+location_epicenter	Bushenyi	#CC1F24-#8F1118
+location_epicenter	Mitooma	#CC1F24-#8F1118
+location_epicenter	Sheema	#CC1F24-#8F1118
+location_epicenter	Buhweju	#CC1F24-#8F1118
+location_epicenter	Mbarara	#CC1F24-#8F1118
+location_epicenter	Kazo	#CC1F24-#8F1118
+location_epicenter	Kiruhura	#CC1F24-#8F1118
+location_epicenter	Isingiro	#CC1F24-#8F1118
+location_epicenter	Ntungamo	#CC1F24-#8F1118
+location_epicenter	Rukungiri	#CC1F24-#8F1118
+location_epicenter	Kanungu	#CC1F24-#8F1118
+location_epicenter	Kisoro	#CC1F24-#8F1118
+location_epicenter	Rubanda	#CC1F24-#8F1118
+location_epicenter	Kabale	#CC1F24-#8F1118
+location_epicenter	Rukiga	#CC1F24-#8F1118
+# Uganda / Central Region
+location_epicenter	Kyankwanzi	#CC1F24-#8F1118
+location_epicenter	Kiboga	#CC1F24-#8F1118
+location_epicenter	Kasanda	#CC1F24-#8F1118
+location_epicenter	Kassanda	#CC1F24-#8F1118
+location_epicenter	Mubende	#CC1F24-#8F1118
+location_epicenter	Mityana	#CC1F24-#8F1118
+location_epicenter	Gomba	#CC1F24-#8F1118
+location_epicenter	Sembabule	#CC1F24-#8F1118
+location_epicenter	Lyantonde	#CC1F24-#8F1118
+location_epicenter	Lwengo	#CC1F24-#8F1118
+location_epicenter	Rakai	#CC1F24-#8F1118
+location_epicenter	Kyotera	#CC1F24-#8F1118
+location_epicenter	Bukomansimbi	#CC1F24-#8F1118
+location_epicenter	Kalungu	#CC1F24-#8F1118
+location_epicenter	Masaka	#CC1F24-#8F1118
+location_epicenter	Kalangala	#CC1F24-#8F1118
+location_epicenter	Butambala	#CC1F24-#8F1118
+location_epicenter	Mpigi	#CC1F24-#8F1118
+location_epicenter	Wakiso	#CC1F24-#8F1118
+location_epicenter	Kampala	#CC1F24-#8F1118
+location_epicenter	Nakaseke	#CC1F24-#8F1118
+location_epicenter	Nakasongola	#CC1F24-#8F1118
+location_epicenter	Luweero	#CC1F24-#8F1118
+location_epicenter	Luwero	#CC1F24-#8F1118
+location_epicenter	Mukono	#CC1F24-#8F1118
+location_epicenter	Buikwe	#CC1F24-#8F1118
+location_epicenter	Buvuma	#CC1F24-#8F1118
+location_epicenter	Kayunga	#CC1F24-#8F1118
+# Uganda / Eastern Region
+location_epicenter	Jinja	#CC1F24-#8F1118
+location_epicenter	Mayuge	#CC1F24-#8F1118
+location_epicenter	Bugiri	#CC1F24-#8F1118
+location_epicenter	Namayingo	#CC1F24-#8F1118
+location_epicenter	Iganga	#CC1F24-#8F1118
+location_epicenter	Bugweri	#CC1F24-#8F1118
+location_epicenter	Luuka	#CC1F24-#8F1118
+location_epicenter	Kamuli	#CC1F24-#8F1118
+location_epicenter	Buyende	#CC1F24-#8F1118
+location_epicenter	Kaliro	#CC1F24-#8F1118
+location_epicenter	Namutumba	#CC1F24-#8F1118
+location_epicenter	Kibuku	#CC1F24-#8F1118
+location_epicenter	Pallisa	#CC1F24-#8F1118
+location_epicenter	Butebo	#CC1F24-#8F1118
+location_epicenter	Budaka	#CC1F24-#8F1118
+location_epicenter	Butaleja	#CC1F24-#8F1118
+location_epicenter	Tororo	#CC1F24-#8F1118
+location_epicenter	Busia	#CC1F24-#8F1118
+location_epicenter	Mbale	#CC1F24-#8F1118
+location_epicenter	Manafwa	#CC1F24-#8F1118
+location_epicenter	Namisindwa	#CC1F24-#8F1118
+location_epicenter	Bududa	#CC1F24-#8F1118
+location_epicenter	Sironko	#CC1F24-#8F1118
+location_epicenter	Bulambuli	#CC1F24-#8F1118
+location_epicenter	Kapchorwa	#CC1F24-#8F1118
+location_epicenter	Kween	#CC1F24-#8F1118
+location_epicenter	Bukwo	#CC1F24-#8F1118
+location_epicenter	Soroti	#CC1F24-#8F1118
+location_epicenter	Serere	#CC1F24-#8F1118
+location_epicenter	Ngora	#CC1F24-#8F1118
+location_epicenter	Kumi	#CC1F24-#8F1118
+location_epicenter	Bukedea	#CC1F24-#8F1118
+location_epicenter	Kaberamaido	#CC1F24-#8F1118
+location_epicenter	Kalaki	#CC1F24-#8F1118
+location_epicenter	Amuria	#CC1F24-#8F1118
+location_epicenter	Kapelebyong	#CC1F24-#8F1118
+location_epicenter	Katakwi	#CC1F24-#8F1118
+

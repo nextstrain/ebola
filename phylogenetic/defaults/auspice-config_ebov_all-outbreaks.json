@@ -89,18 +89,7 @@
     {
       "key": "country",
       "title": "Country",
-      "type": "categorical",
-      "scale": [
-        ["Guinea","#3F4DCB"],
-        ["Sierra Leone","#4681C9"],
-        ["Liberia","#5AA4A8"],
-        ["Mali","#78B67E"],
-        ["Nigeria","#9EBE5A"],
-        ["Gabon","#C5B945"],
-        ["Republic of the Congo","#E0A23A"],
-        ["Democratic Republic of the Congo","#E67231"],
-        ["Uganda","#DC2F24"]
-      ]
+      "type": "categorical"
     },
     {
       "key": "division",
