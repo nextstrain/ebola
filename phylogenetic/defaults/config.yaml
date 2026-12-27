@@ -19,6 +19,18 @@ inputs:
 builds:
    - bdbv/all-outbreaks
    - bdbv/drc-uganda-2026
+   - bdbv/early-s1
+   - bdbv/early-s2
+   - bdbv/early-s3
+   - bdbv/early-clock-s1
+   - bdbv/early-clock-s2
+   - bdbv/early-clock-s3
+   - bdbv/early-midpoint-s1
+   - bdbv/early-midpoint-s2
+   - bdbv/early-midpoint-s3
+   - bdbv/early-clock-skyline-s1
+   - bdbv/early-clock-skyline-s2
+   - bdbv/early-clock-skyline-s3
    - sudv/all-outbreaks
    - ebov/all-outbreaks
    - ebov/west-africa-2014
@@ -44,6 +56,23 @@ nextclade:
 
 # See <https://docs.nextstrain.org/projects/augur/en/latest/usage/cli/subsample.html> for subsample
 # config schema docs
+# Only builds listed here pass --seed to augur subsample. The full builds
+# are left unseeded so their sampling does not change.
+subsample_seed:
+  bdbv/early-s1: 1
+  bdbv/early-s2: 2
+  bdbv/early-s3: 3
+  # Same seeds as the outgroup-rooted early builds, so each pair is the same sample.
+  bdbv/early-clock-s1: 1
+  bdbv/early-clock-s2: 2
+  bdbv/early-clock-s3: 3
+  bdbv/early-midpoint-s1: 1
+  bdbv/early-midpoint-s2: 2
+  bdbv/early-midpoint-s3: 3
+  bdbv/early-clock-skyline-s1: 1
+  bdbv/early-clock-skyline-s2: 2
+  bdbv/early-clock-skyline-s3: 3
+
 subsample:
   ebov/all-outbreaks:
     samples:
@@ -85,6 +114,44 @@ subsample:
           - nextclade_qc=bad
         include: defaults/include_bdbv_drc-uganda-2026.txt
         exclude: defaults/exclude_bdbv_drc-uganda-2026.txt
+  bdbv/early-s1: &bdbv2026_early
+    defaults: &bdbv2026_early_filters
+      min_length: 15152
+      exclude_where:
+        - outbreak!=Bdbv-2026
+        - nextclade_qc=bad
+      include: defaults/include_bdbv_drc-uganda-2026.txt
+      exclude: defaults/exclude_bdbv_drc-uganda-2026.txt
+    samples:
+      may:
+        min_date: 2026-05-01
+        max_date: 2026-05-31
+      later:
+        min_date: 2026-06-01
+        group_by: [month]
+        sequences_per_group: 40
+  bdbv/early-s2:
+    <<: *bdbv2026_early
+  bdbv/early-s3:
+    <<: *bdbv2026_early
+  bdbv/early-clock-s1:
+    <<: *bdbv2026_early
+  bdbv/early-clock-s2:
+    <<: *bdbv2026_early
+  bdbv/early-clock-s3:
+    <<: *bdbv2026_early
+  bdbv/early-midpoint-s1:
+    <<: *bdbv2026_early
+  bdbv/early-midpoint-s2:
+    <<: *bdbv2026_early
+  bdbv/early-midpoint-s3:
+    <<: *bdbv2026_early
+  bdbv/early-clock-skyline-s1:
+    <<: *bdbv2026_early
+  bdbv/early-clock-skyline-s2:
+    <<: *bdbv2026_early
+  bdbv/early-clock-skyline-s3:
+    <<: *bdbv2026_early
   sudv/all-outbreaks:
     samples:
       everything:
@@ -94,8 +161,20 @@ subsample:
 # Outgroup sequence to root the tree on, added before masking and pruned again by
 # `reroot_tree`. Optional.
 outgroup:
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_outgroup
     defaults/outgroup_bdbv_drc-uganda-2026.fasta
+  bdbv/early-s1: *bdbv2026_outgroup
+  bdbv/early-s2: *bdbv2026_outgroup
+  bdbv/early-s3: *bdbv2026_outgroup
+  bdbv/early-clock-s1: *bdbv2026_outgroup
+  bdbv/early-clock-s2: *bdbv2026_outgroup
+  bdbv/early-clock-s3: *bdbv2026_outgroup
+  bdbv/early-midpoint-s1: *bdbv2026_outgroup
+  bdbv/early-midpoint-s2: *bdbv2026_outgroup
+  bdbv/early-midpoint-s3: *bdbv2026_outgroup
+  bdbv/early-clock-skyline-s1: *bdbv2026_outgroup
+  bdbv/early-clock-skyline-s2: *bdbv2026_outgroup
+  bdbv/early-clock-skyline-s3: *bdbv2026_outgroup
 
 # per-build masking (optional)
 mask:
@@ -117,7 +196,7 @@ mask:
   # deletion rather than as missing data, so a 50/50 mask left 437 of them to be
   # reconstructed as deleted at the root. Masking to the cliff turns all 537 into
   # N instead.
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_mask
      beginning: 65
      end: 472
      # 5246 takes 63 independent events spread over the whole tree, the largest
@@ -127,6 +206,18 @@ mask:
      # marker the tree search left slightly ragged, and stays in.
      sites: [5246]
      hard: true
+  bdbv/early-s1: *bdbv2026_mask
+  bdbv/early-s2: *bdbv2026_mask
+  bdbv/early-s3: *bdbv2026_mask
+  bdbv/early-clock-s1: *bdbv2026_mask
+  bdbv/early-clock-s2: *bdbv2026_mask
+  bdbv/early-clock-s3: *bdbv2026_mask
+  bdbv/early-midpoint-s1: *bdbv2026_mask
+  bdbv/early-midpoint-s2: *bdbv2026_mask
+  bdbv/early-midpoint-s3: *bdbv2026_mask
+  bdbv/early-clock-skyline-s1: *bdbv2026_mask
+  bdbv/early-clock-skyline-s2: *bdbv2026_mask
+  bdbv/early-clock-skyline-s3: *bdbv2026_mask
 
 tree:
   bdbv/all-outbreaks: >-
@@ -135,17 +226,41 @@ tree:
   # augur's default iqtree args plus --polytomy, which keeps zero-length branches
   # unresolved rather than picking an arbitrary resolution. The outbreak's base is
   # close to a star, so that distinction is the point of this build.
-  bdbv/drc-uganda-2026: >-
+  bdbv/drc-uganda-2026: &bdbv2026_tree >-
     --tree-builder-args="--polytomy"
+  bdbv/early-s1: *bdbv2026_tree
+  bdbv/early-s2: *bdbv2026_tree
+  bdbv/early-s3: *bdbv2026_tree
+  bdbv/early-clock-s1: *bdbv2026_tree
+  bdbv/early-clock-s2: *bdbv2026_tree
+  bdbv/early-clock-s3: *bdbv2026_tree
+  bdbv/early-midpoint-s1: *bdbv2026_tree
+  bdbv/early-midpoint-s2: *bdbv2026_tree
+  bdbv/early-midpoint-s3: *bdbv2026_tree
+  bdbv/early-clock-skyline-s1: *bdbv2026_tree
+  bdbv/early-clock-skyline-s2: *bdbv2026_tree
+  bdbv/early-clock-skyline-s3: *bdbv2026_tree
 
 # per-build tree re-rooting (before refine). Optional.
 reroot_tree:
   ebov/all-outbreaks:
     # See <https://virological.org/t/on-the-rooting-of-the-ebola-virus-phylogeny-and-its-consequences-for-understanding-the-diversity-in-the-reservoir/1005> for rooting approach
     strains: ['PP_000LE61', 'PP_000NUJS']
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_reroot
     strains: ['all_outbreaks_inferred_root_no_masking']
     remove_outgroup: true
+  bdbv/early-s1: *bdbv2026_reroot
+  bdbv/early-s2: *bdbv2026_reroot
+  bdbv/early-s3: *bdbv2026_reroot
+  bdbv/early-clock-s1: *bdbv2026_reroot
+  bdbv/early-clock-s2: *bdbv2026_reroot
+  bdbv/early-clock-s3: *bdbv2026_reroot
+  bdbv/early-midpoint-s1: *bdbv2026_reroot
+  bdbv/early-midpoint-s2: *bdbv2026_reroot
+  bdbv/early-midpoint-s3: *bdbv2026_reroot
+  bdbv/early-clock-skyline-s1: *bdbv2026_reroot
+  bdbv/early-clock-skyline-s2: *bdbv2026_reroot
+  bdbv/early-clock-skyline-s3: *bdbv2026_reroot
 
 refine:
   ebov/all-outbreaks: >-
@@ -168,14 +283,45 @@ refine:
   # then preserves. Clock rooting is not robust here: the outbreak's basal splits
   # are 1-2 substitutions deep at sites that recur across the tree, so `--root
   # best` returns a different basal lineage on every resampling.
-  bdbv/drc-uganda-2026: >-
+  bdbv/drc-uganda-2026: &bdbv2026_refine >-
     --timetree
     --keep-root
     --date-inference joint
     --keep-polytomies
+  bdbv/early-s1: *bdbv2026_refine
+  bdbv/early-s2: *bdbv2026_refine
+  bdbv/early-s3: *bdbv2026_refine
+  # Same samples as the outgroup-rooted builds. The outgroup root is still
+  # computed first, then this refine is allowed to move it. `--root best` is
+  # TreeTime's clock root; `--root mid_point` is the midpoint. The ADAR
+  # re-refine below still uses `--keep-root`, so this choice is what is exported.
+  bdbv/early-clock-s1: &bdbv2026_refine_clock >-
+    --timetree
+    --root best
+    --date-inference joint
+    --keep-polytomies
+  bdbv/early-clock-s2: *bdbv2026_refine_clock
+  bdbv/early-clock-s3: *bdbv2026_refine_clock
+  bdbv/early-midpoint-s1: &bdbv2026_refine_midpoint >-
+    --timetree
+    --root mid_point
+    --date-inference joint
+    --keep-polytomies
+  bdbv/early-midpoint-s2: *bdbv2026_refine_midpoint
+  bdbv/early-midpoint-s3: *bdbv2026_refine_midpoint
+  # Skyline is TreeTime's model that can rise through time. It is applied
+  # while dating, after `--root best` has already chosen the root.
+  bdbv/early-clock-skyline-s1: &bdbv2026_refine_clock_skyline >-
+    --timetree
+    --root best
+    --coalescent skyline
+    --date-inference joint
+    --keep-polytomies
+  bdbv/early-clock-skyline-s2: *bdbv2026_refine_clock_skyline
+  bdbv/early-clock-skyline-s3: *bdbv2026_refine_clock_skyline
 
 refine_adar_mutations_removed:
-  bdbv/drc-uganda-2026: >-
+  bdbv/drc-uganda-2026: &bdbv2026_refine_adar >-
     --timetree
     --date-inference joint
     --date-confidence
@@ -183,14 +329,45 @@ refine_adar_mutations_removed:
     --keep-root
     --clock-filter-iqd 3
     --coalescent 0.0
+  bdbv/early-s1: *bdbv2026_refine_adar
+  bdbv/early-s2: *bdbv2026_refine_adar
+  bdbv/early-s3: *bdbv2026_refine_adar
+  bdbv/early-clock-s1: *bdbv2026_refine_adar
+  bdbv/early-clock-s2: *bdbv2026_refine_adar
+  bdbv/early-clock-s3: *bdbv2026_refine_adar
+  bdbv/early-midpoint-s1: *bdbv2026_refine_adar
+  bdbv/early-midpoint-s2: *bdbv2026_refine_adar
+  bdbv/early-midpoint-s3: *bdbv2026_refine_adar
+  bdbv/early-clock-skyline-s1: &bdbv2026_refine_adar_skyline >-
+    --timetree
+    --date-inference joint
+    --date-confidence
+    --keep-polytomies
+    --keep-root
+    --clock-filter-iqd 3
+    --coalescent skyline
+  bdbv/early-clock-skyline-s2: *bdbv2026_refine_adar_skyline
+  bdbv/early-clock-skyline-s3: *bdbv2026_refine_adar_skyline
 
 # Enable ADAR-edit detection per build by providing the detection parameters.
 # Both max_gap and min_count are required (there are no workflow-level defaults).
 # Omit a build (or falsify it) to skip ADAR detection.
 adar_mutations:
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_adar
     max_gap: 200   # max distance (nt) between consecutive edits within a cluster
     min_count: 3  # minimum number of edits required to call a cluster
+  bdbv/early-s1: *bdbv2026_adar
+  bdbv/early-s2: *bdbv2026_adar
+  bdbv/early-s3: *bdbv2026_adar
+  bdbv/early-clock-s1: *bdbv2026_adar
+  bdbv/early-clock-s2: *bdbv2026_adar
+  bdbv/early-clock-s3: *bdbv2026_adar
+  bdbv/early-midpoint-s1: *bdbv2026_adar
+  bdbv/early-midpoint-s2: *bdbv2026_adar
+  bdbv/early-midpoint-s3: *bdbv2026_adar
+  bdbv/early-clock-skyline-s1: *bdbv2026_adar
+  bdbv/early-clock-skyline-s2: *bdbv2026_adar
+  bdbv/early-clock-skyline-s3: *bdbv2026_adar
 
 
 # Ancestral per-build blocks may define 'inference' & 'root-sequence'
@@ -207,18 +384,42 @@ ancestral:
   bdbv/all-outbreaks:
     # no 'genes' key as we will reconstruct AA seqs via `augur translate`
     extra_args: "--keep-ambiguous"
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_ancestral
     # no 'genes' key as we will reconstruct AA seqs via `augur translate`
     extra_args: "--keep-ambiguous"
+  bdbv/early-s1: *bdbv2026_ancestral
+  bdbv/early-s2: *bdbv2026_ancestral
+  bdbv/early-s3: *bdbv2026_ancestral
+  bdbv/early-clock-s1: *bdbv2026_ancestral
+  bdbv/early-clock-s2: *bdbv2026_ancestral
+  bdbv/early-clock-s3: *bdbv2026_ancestral
+  bdbv/early-midpoint-s1: *bdbv2026_ancestral
+  bdbv/early-midpoint-s2: *bdbv2026_ancestral
+  bdbv/early-midpoint-s3: *bdbv2026_ancestral
+  bdbv/early-clock-skyline-s1: *bdbv2026_ancestral
+  bdbv/early-clock-skyline-s2: *bdbv2026_ancestral
+  bdbv/early-clock-skyline-s3: *bdbv2026_ancestral
 
 translate:
   # All other builds have translations via `augur ancestral` (above)
   bdbv/all-outbreaks:
     reference: ../shared/bdbv/reference.gb
     genes: NP VP35 VP40 GP GP_003 VP30 VP24 L
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_translate
     reference: ../shared/bdbv/reference.gb
     genes: NP VP35 VP40 GP GP_003 VP30 VP24 L
+  bdbv/early-s1: *bdbv2026_translate
+  bdbv/early-s2: *bdbv2026_translate
+  bdbv/early-s3: *bdbv2026_translate
+  bdbv/early-clock-s1: *bdbv2026_translate
+  bdbv/early-clock-s2: *bdbv2026_translate
+  bdbv/early-clock-s3: *bdbv2026_translate
+  bdbv/early-midpoint-s1: *bdbv2026_translate
+  bdbv/early-midpoint-s2: *bdbv2026_translate
+  bdbv/early-midpoint-s3: *bdbv2026_translate
+  bdbv/early-clock-skyline-s1: *bdbv2026_translate
+  bdbv/early-clock-skyline-s2: *bdbv2026_translate
+  bdbv/early-clock-skyline-s3: *bdbv2026_translate
 
 
 # Leave out (or falsify) a build to skip trait reconstruction
@@ -226,10 +427,22 @@ traits:
   ebov/west-africa-2014:
     columns: [country, division]
     confidence: true
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_traits
     columns: ['location_reconstructed', 'location_epicenter']
     bias: 2.5
     confidence: true
+  bdbv/early-s1: *bdbv2026_traits
+  bdbv/early-s2: *bdbv2026_traits
+  bdbv/early-s3: *bdbv2026_traits
+  bdbv/early-clock-s1: *bdbv2026_traits
+  bdbv/early-clock-s2: *bdbv2026_traits
+  bdbv/early-clock-s3: *bdbv2026_traits
+  bdbv/early-midpoint-s1: *bdbv2026_traits
+  bdbv/early-midpoint-s2: *bdbv2026_traits
+  bdbv/early-midpoint-s3: *bdbv2026_traits
+  bdbv/early-clock-skyline-s1: *bdbv2026_traits
+  bdbv/early-clock-skyline-s2: *bdbv2026_traits
+  bdbv/early-clock-skyline-s3: *bdbv2026_traits
 
 sampling_year_coloring:
   bdbv/all-outbreaks: true
@@ -238,9 +451,21 @@ sampling_year_coloring:
   ebov/west-africa-2014: true
 
 count_mutations:
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_counts
     counts: 0,1,2,3,4,5,6,7+
     cds: [GP]
+  bdbv/early-s1: *bdbv2026_counts
+  bdbv/early-s2: *bdbv2026_counts
+  bdbv/early-s3: *bdbv2026_counts
+  bdbv/early-clock-s1: *bdbv2026_counts
+  bdbv/early-clock-s2: *bdbv2026_counts
+  bdbv/early-clock-s3: *bdbv2026_counts
+  bdbv/early-midpoint-s1: *bdbv2026_counts
+  bdbv/early-midpoint-s2: *bdbv2026_counts
+  bdbv/early-midpoint-s3: *bdbv2026_counts
+  bdbv/early-clock-skyline-s1: *bdbv2026_counts
+  bdbv/early-clock-skyline-s2: *bdbv2026_counts
+  bdbv/early-clock-skyline-s3: *bdbv2026_counts
 
 
 label_outbreaks:
@@ -272,7 +497,43 @@ export:
       This dataset sources RESTRICTED sequences from [Pathoplexus](https://pathoplexus.org/).
       Please see [virological](https://virological.org/t/initial-genomes-from-may-2026-bundibugyo-virus-disease-outbreak-in-the-democratic-republic-of-the-congo-and-uganda/1032) for more detail on the ongoing outbreak in DRC & Uganda.
 
-  bdbv/drc-uganda-2026:
+  bdbv/drc-uganda-2026: &bdbv2026_export
     auspice_config: "defaults/auspice-config_bdbv_drc-uganda-2026.json"
     description: ../nextclade/defaults/description.md
     warning: *bdbv_warning
+  bdbv/early-s1:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, outgroup root, seed 1"}
+  bdbv/early-s2:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, outgroup root, seed 2"}
+  bdbv/early-s3:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, outgroup root, seed 3"}
+  bdbv/early-clock-s1:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, seed 1"}
+  bdbv/early-clock-s2:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, seed 2"}
+  bdbv/early-clock-s3:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, seed 3"}
+  bdbv/early-midpoint-s1:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, midpoint root, seed 1"}
+  bdbv/early-midpoint-s2:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, midpoint root, seed 2"}
+  bdbv/early-midpoint-s3:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, midpoint root, seed 3"}
+  bdbv/early-clock-skyline-s1:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, skyline coalescent, seed 1"}
+  bdbv/early-clock-skyline-s2:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, skyline coalescent, seed 2"}
+  bdbv/early-clock-skyline-s3:
+    <<: *bdbv2026_export
+    auspice_config_overlay: {title: "2026 BDBV early sample, TreeTime clock root, skyline coalescent, seed 3"}

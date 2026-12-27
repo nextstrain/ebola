@@ -68,11 +68,20 @@ rule subsample:
         "logs/{species}/{build}/subsample.txt",
     benchmark:
         "benchmarks/{species}/{build}/subsample.txt",
+    params:
+        # Set only for builds listed under subsample_seed. Other builds keep
+        # augur's own default, so their sampling does not change.
+        seed_arg=lambda w: (
+            f"--seed {config['subsample_seed'][f'{w.species}/{w.build}']}"
+            if config.get("subsample_seed", {}).get(f"{w.species}/{w.build}") is not None
+            else ""
+        ),
     shell:
         r"""
         exec &> >(tee {log:q})
 
         augur subsample \
+            {params.seed_arg} \
             --config {input.config} \
             --sequences {input.sequences} \
             --metadata {input.metadata} \
