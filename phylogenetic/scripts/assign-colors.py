@@ -8,6 +8,10 @@ color scheme, as well as an optional 3rd column specifying a per-group palette:
   - `rainbow:START-END`  slice of the finest scheme in `--color-schemes` (0..1)
   - `#RRGGBB-#RRGGBB`    linear RGB gradient between two hex colors
   - `#RRGGBB`            fixed hex color
+
+One or more ordering TSVs may be supplied. When more than one is given, each
+file must define a mutually exclusive set of fields (first column): a field may
+not be defined across two files, as that would require merging their orderings.
 """
 
 import argparse
@@ -95,6 +99,26 @@ def colors_for_palette(
     raise ValueError(f"Unrecognized palette specification: {palette!r}")
 
 
+def parse_ordering(path: str) -> dict[str, list[tuple[str, str | None]]]:
+    """Parse one ordering TSV into `{field: [(value, palette_or_None), ...]}`."""
+    assignment: dict[str, list[tuple[str, str | None]]] = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            fields = stripped.split("\t")
+            if len(fields) == 2:
+                name, trait, palette = fields[0], fields[1], None
+            elif len(fields) == 3:
+                name, trait, palette = fields[0], fields[1], fields[2]
+            else:
+                print(f"WARNING: Could not decode color ordering line: {line}")
+                continue
+            assignment.setdefault(name, []).append((trait, palette))
+    return assignment
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Assign colors based on defined geographic ordering of traits.",
@@ -104,7 +128,13 @@ def main() -> None:
         "--ordering",
         type=str,
         required=True,
-        help="Input TSV defining color ordering: `field<tab>value[<tab>palette]`.",
+        nargs="+",
+        help=(
+            "One or more input TSVs defining color ordering: "
+            "`field<tab>value[<tab>palette]`. When multiple files are given, each "
+            "must define a mutually exclusive set of fields (no field may appear in "
+            "more than one file)."
+        ),
     )
     parser.add_argument(
         "--color-schemes",
@@ -125,22 +155,19 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    # Map trait_name -> list of (trait_value, palette_or_None)
+    # Map trait_name -> list of (trait_value, palette_or_None), merged across
+    # ordering files while enforcing that each field is defined in exactly one.
     assignment: dict[str, list[tuple[str, str | None]]] = {}
-    with open(args.ordering, encoding="utf-8") as fh:
-        for line in fh:
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            fields = stripped.split("\t")
-            if len(fields) == 2:
-                name, trait, palette = fields[0], fields[1], None
-            elif len(fields) == 3:
-                name, trait, palette = fields[0], fields[1], fields[2]
-            else:
-                print(f"WARNING: Could not decode color ordering line: {line}")
-                continue
-            assignment.setdefault(name, []).append((trait, palette))
+    for path in args.ordering:
+        file_assignment = parse_ordering(path)
+        overlap = set(file_assignment) & set(assignment)
+        if overlap:
+            raise ValueError(
+                f"Ordering file {path!r} redefines field(s) {sorted(overlap)} "
+                "already defined in an earlier --ordering file; each field must be "
+                "defined in exactly one ordering TSV."
+            )
+        assignment.update(file_assignment)
 
     if args.metadata:
         metadata = pd.read_csv(args.metadata, delimiter="\t", low_memory=False)
