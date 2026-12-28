@@ -172,3 +172,40 @@ rule label_outbreaks:
             --tree {input.tree:q} \
             --output {output.node_data:q} {params.geographic_names}
         """
+
+rule lineages:
+    """Assign lineages from the config-defined definitions"""
+    input:
+        tree = "results/{species}/{build}/tree.nwk",
+        muts = "results/{species}/{build}/muts.json",
+        definitions = lambda w: resolve_config_path(config['lineages'][f"{w.species}/{w.build}"]['definitions'])({}),
+    output:
+        node_data = "results/{species}/{build}/lineages.json",
+        ordering = "results/{species}/{build}/lineage_color_ordering.tsv",
+    benchmark:
+        "benchmarks/{species}/{build}/lineages.txt"
+    log:
+        "logs/{species}/{build}/lineages.txt"
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        augur clades \
+            --tree {input.tree:q} \
+            --mutations {input.muts:q} \
+            --clades {input.definitions:q} \
+            --membership-name lineage \
+            --label-name lineage \
+            --output-node-data {output.node_data:q}
+
+        # The ordering is the lineages in the order the definitions introduce them.
+        awk -F '\t' '
+            /\r$/         {{ print "error: line " NR ": Windows line endings (CRLF)" > "/dev/stderr"; exit 1 }}
+            /^#/          {{ next }}                  # skip comments
+            /^$/          {{ next }}                  # skip empty lines
+            $1 == "clade" {{ next }}                  # skip the header
+            $1 in seen    {{ next }}                  # skip lineages already seen
+            {{ seen[$1] = 1; print "lineage\t" $1 }}  # print each new lineage
+        ' {input.definitions:q} > {output.ordering:q}
+    
+        """

@@ -1,0 +1,21 @@
+# `augur clades` definitions for bdbv/drc-uganda-2026. Sites are 1-based on NC_014373.1.
+# Color ordering is derived from the lineage order here. Add a child lineage
+# directly under its parent, not at the bottom.
+# For lineage descriptions see lineage-descriptions_bdbv_drc-uganda-2026.tsv
+clade	gene	site	alt
+
+A	nuc	3554	A
+A	nuc	4004	T
+A	nuc	15721	A
+
+A.1	clade	A
+A.1	nuc	10319	G
+
+A.2	clade	A
+A.2	nuc	9068	A
+A.2	nuc	9525	A
+A.2	nuc	14629	A
+
+A.2.1	clade	A.2
+A.2.1	nuc	2039	A
+A.2.1	nuc	8345	G
