@@ -44,6 +44,7 @@ def process_metadata(metadata_path, output_path, log):
     """
     observed_locations = {}  # dict used as an ordered set
     epicenter_count = 0
+    missing_count = 0
 
     with open(output_path, "w") as output, open(metadata_path, "r") as metadata:
         metadata_reader = csv.DictReader(metadata, delimiter="\t")
@@ -53,23 +54,25 @@ def process_metadata(metadata_path, output_path, log):
         writer.writeheader()
 
         for row in metadata_reader:
-            location = row.get(ORIGINAL_KEY)
-            if not location:  # some samples do not have locations in the metadata
-                writer.writerow(row)
-                continue
+            location = (row.get(ORIGINAL_KEY) or "").strip()
+            if not location or location == "?":  # some samples do not have locations in the metadata; '?' marks missing data for `augur traits`
+                row[INFERRED_KEY] = "?"
+                row[AUGMENTED_KEY] = "?"
+                missing_count += 1
             else:
                 observed_locations[location] = None
-                row[INFERRED_KEY] = row[ORIGINAL_KEY]
-                if row[INFERRED_KEY] in EPICENTER_ZONES:
+                row[INFERRED_KEY] = location
+                if location in EPICENTER_ZONES:
                     row[AUGMENTED_KEY] = EPICENTER_JOINT_NAME
                     epicenter_count += 1
                 else:
-                    row[AUGMENTED_KEY] = row[INFERRED_KEY]
+                    row[AUGMENTED_KEY] = location
             writer.writerow(row)
 
     log.write(f"Writing {INFERRED_KEY} as a copy of {ORIGINAL_KEY}\n")
     log.write(f"Writing {AUGMENTED_KEY} as a copy of {ORIGINAL_KEY}, merging epicenter locations into a single value\n")
     log.write(f"{epicenter_count} Samples recorded as {AUGMENTED_KEY} = {EPICENTER_JOINT_NAME}\n")
+    log.write(f"{missing_count} Samples recorded as missing ('?') for {INFERRED_KEY} and {AUGMENTED_KEY}\n")
 
     return list(observed_locations)
 
