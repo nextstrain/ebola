@@ -157,6 +157,7 @@ refine:
     --timetree
     --date-inference joint
     --keep-polytomies
+    --root PP_00712Q8 PP_0076RGS
 
 refine_adar_mutations_removed:
   bdbv/drc-uganda-2026: >-
