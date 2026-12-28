@@ -34,12 +34,7 @@
     {
       "key": "country",
       "title": "Country",
-      "type": "categorical",
-      "scale": [
-        ["Uganda","#416DCE"],
-        ["South Sudan","#84BA6F"],
-        ["Sudan","#E1502A"]
-      ]
+      "type": "categorical"
     },
     {
       "key": "division",

@@ -66,20 +66,36 @@ def _description(wildcards):
 
 def _colors(wildcards):
     """
-    Returns a list of arguments to be supplied to `augur export v2` for custom, per-dataset
-    colors (if defined in config).
+    Returns the path to the colors TSV for `augur export v2`: either a custom,
+    per-dataset colors file (if defined in config) or the per-build colors TSV
+    generated from defaults/color_ordering.tsv.
     """
     if fname:=config['export'][f"{wildcards.species}/{wildcards.build}"].get('colors'):
-        return ['--colors', resolve_config_path(fname)({})]
-    return []
+        return resolve_config_path(fname)(wildcards)
+    return f"results/{wildcards.species}/{wildcards.build}/colors.tsv"
 
 
-BASE_LAT_LONGS = os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv')
+def default_lat_longs(wildcards):
+    """
+    The base lat-longs TSV. For bdbv this is the extended file (produced by
+    `process_bdbv_locations`) which adds the generated location_reconstructed
+    and location_epicenter entries; otherwise it's the shared defaults file.
+    """
+    if wildcards.species == 'bdbv':
+        return f"results/{wildcards.species}/lat_longs_extended.tsv"
+    return os.path.join(workflow.basedir, 'defaults', 'lat_longs.tsv')
+
+def lat_longs_for_export(wildcards):
+    if config['export'][f"{wildcards.species}/{wildcards.build}"].get('lat_longs'):
+        return f"results/{wildcards.species}/{wildcards.build}/lat_longs.tsv"
+    else:
+        return default_lat_longs(wildcards)
+
 
 rule concatenate_lat_longs:
-    """Config defined lat_longs TSV will be joined with the BASE_LAT_LONGS file if specified"""
+    """Config defined lat_longs TSV will be joined with the default lat_longs file if specified"""
     input:
-        base = BASE_LAT_LONGS,
+        base = default_lat_longs,
         user = lambda w: config['export'][f"{w.species}/{w.build}"]['lat_longs'], # relative to analysis directory
     output:
         lat_longs = "results/{species}/{build}/lat_longs.tsv",
@@ -108,6 +124,43 @@ def _auspice_configs(wildcards):
     return jsons
 
 
+def default_color_ordering(wildcards):
+    """
+    The base color-ordering TSV. For bdbv this is the extended file (produced by
+    `process_bdbv_locations`) which adds the generated location_reconstructed
+    and location_epicenter entries; otherwise it's the shared defaults file.
+    """
+    if wildcards.species == 'bdbv':
+        return f"results/{wildcards.species}/color_ordering_extended.tsv"
+    return resolve_config_path("defaults/color_ordering.tsv")(wildcards)
+
+
+rule colors:
+    """Generate colors from geographic ordering"""
+    input:
+        ordering = default_color_ordering,
+        color_schemes = resolve_config_path("defaults/color_schemes.tsv"),
+        metadata = "results/{species}/{build}/metadata.tsv",
+    output:
+        colors = "results/{species}/{build}/colors.tsv",
+    params:
+        script = os.path.join(workflow.basedir, "scripts", "assign-colors.py"),
+    benchmark:
+        "benchmarks/{species}/{build}/colors.txt"
+    log:
+        "logs/{species}/{build}/colors.txt"
+    shell:
+        r"""
+        exec &> >(tee {log:q})
+
+        python3 {params.script:q} \
+            --ordering {input.ordering:q} \
+            --color-schemes {input.color_schemes:q} \
+            --metadata {input.metadata:q} \
+            --output {output.colors:q}
+        """
+
+
 rule export:
     """Exporting data files for for auspice"""
     input:
@@ -117,14 +170,14 @@ rule export:
             else f"results/{wildcards.species}/{wildcards.build}/tree.nwk",
         metadata = "results/{species}/{build}/metadata.tsv",
         node_data_jsons = node_data_files,
-        lat_longs = lambda w: "results/{species}/{build}/lat_longs.tsv" if config['export'][f"{w.species}/{w.build}"].get('lat_longs') else BASE_LAT_LONGS,
+        lat_longs = lat_longs_for_export,
         auspice_config = _auspice_configs,
+        colors = _colors,
     output:
         auspice_json = "auspice/ebola_{species}_{build}.json" # TODO XXX remap name to match URLs?
     params:
         warning = _warning,
         description = _description,
-        colors = _colors,
     benchmark:
         "benchmarks/{species}/{build}/export.txt"
     log:
@@ -140,7 +193,7 @@ rule export:
             --node-data {input.node_data_jsons:q} \
             --lat-longs {input.lat_longs:q} \
             --include-root-sequence-inline \
-            {params.colors:q} \
+            --colors {input.colors:q} \
             {params.warning:q} \
             {params.description:q} \
             --output {output.auspice_json:q}
