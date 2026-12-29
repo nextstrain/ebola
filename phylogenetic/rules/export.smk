@@ -23,6 +23,8 @@ def node_data_files(wildcards):
         files.append(f"results/{wildcards.species}/{wildcards.build}/muts-counts.json")
     if config['label_outbreaks'].get(build_pair, False):
         files.append(f"results/{wildcards.species}/{wildcards.build}/outbreaks.json")
+    if config.get('lineages', {}).get(build_pair, False):
+        files.append(f"results/{wildcards.species}/{wildcards.build}/lineages.json")
     if config.get('translate', {}).get(build_pair, False):
         files.append(f"results/{wildcards.species}/{wildcards.build}/aa_muts.json")
 
@@ -130,10 +132,17 @@ def default_color_ordering(wildcards):
     `process_bdbv_locations`) which adds the generated location_reconstructed
     and location_epicenter entries; otherwise it's the shared defaults file.
     """
+    tsvs = []
+    
     if wildcards.species == 'bdbv':
-        return f"results/{wildcards.species}/color_ordering_extended.tsv"
-    return resolve_config_path("defaults/color_ordering.tsv")(wildcards)
+        tsvs.append(f"results/{wildcards.species}/color_ordering_extended.tsv")
+    else:
+        tsvs.append(resolve_config_path("defaults/color_ordering.tsv")(wildcards))
 
+    if wildcards.species == 'bdbv' and wildcards.build == 'drc-uganda-2026':
+        tsvs.append(f"results/{wildcards.species}/{wildcards.build}/lineage_color_ordering.tsv",)
+    
+    return tsvs
 
 rule colors:
     """Generate colors from geographic ordering"""
