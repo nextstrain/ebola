@@ -102,7 +102,10 @@ rule count_mutations:
 
 rule traits:
     input:
-        tree = "results/{species}/{build}/tree.nwk",
+        tree = lambda wildcards: \
+            f"results/{wildcards.species}/{wildcards.build}/tree-adar-stripped.nwk" \
+            if adar_enabled(wildcards) \
+            else f"results/{wildcards.species}/{wildcards.build}/tree.nwk",
         metadata = "results/{species}/{build}/metadata.tsv",
     output:
         node_data = "results/{species}/{build}/traits.json",
