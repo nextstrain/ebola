@@ -20,6 +20,7 @@ dag*.pdf
 *.pyc
 .tox/
 .cache/
+__marimo__/
 
 # Compiled source #
 ###################
